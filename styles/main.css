@@ -21,6 +21,17 @@ html, body {
 }
 #stage.is-dragging { cursor: grabbing; }
 
+#brand-logo {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  width: clamp(56px, 6.2vw, 90px);
+  height: auto;
+  z-index: 10;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
 #scene-frame {
   position: relative;
   width: max(100vw, calc(100dvh * (1376 / 768)));
