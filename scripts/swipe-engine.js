@@ -1,9 +1,12 @@
 (function (global) {
   class SwipeEngine {
-    constructor({ stage, bonsaiA, bonsaiB, classes, initialIndex = 0, onProgress, onSwipeStart, onClassSettled }) {
+    constructor({ stage, bonsaiA, bonsaiB, studentsLayer, studentsA, studentsB, classes, initialIndex = 0, onProgress, onSwipeStart, onClassSettled }) {
       this.stage = stage;
       this.bonsaiA = bonsaiA;
       this.bonsaiB = bonsaiB;
+      this.studentsLayer = studentsLayer;
+      this.studentsA = studentsA;
+      this.studentsB = studentsB;
       this.classes = classes;
       this.maxIndex = classes.length - 1;
       this.onProgress = onProgress;
@@ -38,6 +41,7 @@
 
     onDown(e) {
       if ((e.pointerType === 'mouse' && e.button !== 0) || this.pointerId !== null) return;
+      if (e.target.closest('#brand-logo')) return;
       this.cancelSnap();
       this.pointerId = e.pointerId;
       this.startX = e.clientX;
@@ -122,23 +126,36 @@
       this.snapRaf = requestAnimationFrame(step);
     }
 
+    crossFade(imgA, imgB, srcA, srcB, blend) {
+      if (!imgA || !imgB) return;
+      if (imgA.dataset.src !== srcA) imgA.src = imgA.dataset.src = srcA;
+      if (imgB.dataset.src !== srcB) imgB.src = imgB.dataset.src = srcB;
+      imgA.style.opacity = srcA === srcB ? '1' : String(1 - blend);
+      imgB.style.opacity = srcA === srcB ? '0' : String(blend);
+    }
+
     render() {
       const p = Math.max(0, Math.min(this.maxIndex, this.progress));
       const lo = Math.floor(p), hi = Math.min(this.maxIndex, lo + 1), blend = p - lo;
-      const srcA = this.classes[lo].bonsaiSrc, srcB = this.classes[hi].bonsaiSrc;
-      if (this.bonsaiA.dataset.src !== srcA) this.bonsaiA.src = this.bonsaiA.dataset.src = srcA;
-      if (this.bonsaiB.dataset.src !== srcB) this.bonsaiB.src = this.bonsaiB.dataset.src = srcB;
-      this.bonsaiA.style.opacity = srcA === srcB ? '1' : String(1 - blend);
-      this.bonsaiB.style.opacity = srcA === srcB ? '0' : String(blend);
+      const clsA = this.classes[lo], clsB = this.classes[hi];
+      this.crossFade(this.bonsaiA, this.bonsaiB, clsA.bonsaiSrc, clsB.bonsaiSrc, blend);
+      this.crossFade(this.studentsA, this.studentsB, clsA.studentsSrc, clsB.studentsSrc, blend);
+      if (this.studentsLayer) {
+        const scale = 0.74 + (p / this.maxIndex) * 0.34;
+        this.studentsLayer.style.transform = `scale(${scale.toFixed(4)})`;
+      }
       this.onProgress?.(p);
     }
 
     preloadAround(index) {
       for (let off = -1; off <= 2; off++) {
         const item = this.classes[index + off];
-        if (!item || this.preloaded.has(item.bonsaiSrc)) continue;
-        this.preloaded.add(item.bonsaiSrc);
-        new Image().src = item.bonsaiSrc;
+        if (!item) continue;
+        for (const src of [item.bonsaiSrc, item.studentsSrc]) {
+          if (!src || this.preloaded.has(src)) continue;
+          this.preloaded.add(src);
+          new Image().src = src;
+        }
       }
     }
   }

@@ -130,8 +130,10 @@
   (global.Spark = global.Spark || {}).CURRICULUM_CLASSES = Array.from({ length: 12 }, (_, idx) => {
     const num = idx + 1;
     const pad = String(num).padStart(2, '0');
+    const pairPad = String(Math.ceil(num / 2)).padStart(2, '0');
     return {
       bonsaiSrc: `assets/bonsai/class-${pad}.webp`,
+      studentsSrc: `assets/students/pair-${pairPad}.webp`,
       branches: num <= 2 ? saplingBranches(pad, num === 2) : num <= 4 ? youngBranches(pad) : matureBranches(pad, num >= 7),
     };
   });

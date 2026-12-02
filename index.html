@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="styles/main.css">
   <script defer src="scripts/curriculum-map.js"></script>
   <script defer src="scripts/kinetic-glyphs.js"></script>
-  <script defer src="scripts/student-cosmetics.js"></script>
   <script defer src="scripts/bonsai-highlighter.js"></script>
   <script defer src="scripts/swipe-engine.js"></script>
+  <script defer src="scripts/spark-logo.js"></script>
   <script defer src="scripts/main.js"></script>
 </head>
 <body>
@@ -17,8 +17,8 @@
     <div id="scene-frame">
       <img id="lab-bg" src="assets/lab-bg.webp" alt="">
       <div id="students-layer">
-        <img id="students-img" class="layer-img" src="assets/students.webp" alt="">
-        <svg id="students-overlay" viewBox="0 0 720 1080" preserveAspectRatio="xMidYMax meet"></svg>
+        <img id="students-a" class="layer-img student-frame" src="assets/students/pair-01.webp" alt="">
+        <img id="students-b" class="layer-img student-frame" alt="" style="opacity:0">
       </div>
       <div id="bonsai-layer">
         <img id="bonsai-a" class="layer-img bonsai-frame" src="assets/bonsai/class-01.webp" alt="">
@@ -47,7 +47,9 @@
         </svg>
       </div>
     </div>
-    <img id="brand-logo" src="assets/spark.webp" alt="Spark Educational ERP">
+    <a id="brand-logo" href="blackboard.html" aria-label="Spark Educational ERP">
+      <img src="assets/spark.webp" alt="Spark Educational ERP">
+    </a>
     <div id="glyph-ring"><canvas id="glyph-canvas" width="160" height="160"></canvas></div>
     <div id="bloom-portal"></div>
   </main>

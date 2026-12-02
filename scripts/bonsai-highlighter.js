@@ -19,7 +19,7 @@
       this.groups = new Map();
 
       stage.addEventListener('pointerup', (e) => {
-        if (!this.isLaunching && !e.target.closest('.branch-group') && !e.target.closest('#stem-tablet')) {
+        if (!this.isLaunching && !e.target.closest('.branch-group') && !e.target.closest('#stem-tablet') && !e.target.closest('#brand-logo')) {
           this.clearActiveBranch();
         }
       });

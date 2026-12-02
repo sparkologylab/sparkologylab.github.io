@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Spark Blackboard</title>
+  <link rel="stylesheet" href="styles/blackboard.css">
+  <script defer src="scripts/spark-logo.js"></script>
+  <script defer src="scripts/blackboard.js"></script>
+</head>
+<body>
+  <main id="bb-stage">
+    <canvas id="board-canvas"></canvas>
+    <canvas id="overlay-canvas"></canvas>
+    <div id="eraser-cursor" aria-hidden="true"></div>
+  </main>
+
+  <a id="brand-logo" href="index.html" aria-label="Spark Educational ERP">
+    <img src="assets/spark.webp" alt="Spark Educational ERP">
+  </a>
+
+  <div id="bb-ui">
+    <div id="color-popover" class="bb-popover" role="dialog" aria-label="Pen Color Selector" hidden>
+      <div class="wheel-wrap">
+        <canvas id="color-wheel" width="184" height="184" aria-label="Color wheel"></canvas>
+        <div id="wheel-reticle" aria-hidden="true"></div>
+      </div>
+      <div class="brightness-row">
+        <input id="color-brightness" type="range" min="0" max="100" value="100" aria-label="Color brightness">
+        <button id="color-chalk-btn" type="button" class="chalk-reset" title="Chalk White" aria-label="Reset to Chalk White"></button>
+      </div>
+    </div>
+
+    <div id="eraser-popover" class="bb-popover" role="dialog" aria-label="Eraser Size" hidden>
+      <div class="eraser-row">
+        <span id="eraser-preview" aria-hidden="true"></span>
+        <input id="eraser-size" type="range" min="8" max="96" value="28" aria-label="Eraser size">
+        <span id="eraser-size-label" class="size-num">28</span>
+      </div>
+    </div>
+
+    <nav class="bb-dock" aria-label="Blackboard tools">
+      <button id="tool-pen" type="button" class="bb-btn is-active" data-tool="pen" title="Pen" aria-label="Pen" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+          <path d="M2 2l7.586 7.586"/>
+        </svg>
+      </button>
+
+      <button id="color-btn" type="button" class="bb-btn bb-color-trigger" title="Pen Color" aria-label="Pen Color" aria-expanded="false" aria-controls="color-popover">
+        <span id="color-swatch" class="color-swatch"></span>
+      </button>
+
+      <button id="tool-eraser" type="button" class="bb-btn" data-tool="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 20H7L3 16a2 2 0 0 1 0-2.83l9.9-9.9a2 2 0 0 1 2.83 0l5.44 5.44a2 2 0 0 1 0 2.83L13 20"/>
+          <path d="M8.5 10.5l5 5"/>
+        </svg>
+      </button>
+
+      <span class="bb-sep" aria-hidden="true"></span>
+
+      <button id="tool-lasso" type="button" class="bb-btn" data-tool="lasso" title="Clear Lasso Selection" aria-label="Clear Lasso Selection" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke-dasharray="3.2 3.2" d="M12 4c5 0 8.5 2.7 8.5 6.5S17 17 12 17s-8.5-2.7-8.5-6.5S7 4 12 4z"/>
+          <path d="M9.5 16.5a2 2 0 1 1-3 1.7"/>
+          <path d="M6.5 18.2L5 21"/>
+        </svg>
+      </button>
+
+      <button id="tool-rect" type="button" class="bb-btn" data-tool="rect" title="Clear Rectangle Selection" aria-label="Clear Rectangle Selection" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke-dasharray="3.2 3.2" d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/>
+          <path d="M9 9l6 6M15 9l-6 6"/>
+        </svg>
+      </button>
+
+      <button id="btn-clear-all" type="button" class="bb-btn bb-btn--danger" title="Clear All" aria-label="Clear All">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6M14 11v6"/>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+      </button>
+
+      <span class="bb-sep" aria-hidden="true"></span>
+
+      <button id="btn-undo" type="button" class="bb-btn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 14L4 9l5-5"/>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+        </svg>
+      </button>
+
+      <button id="btn-redo" type="button" class="bb-btn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 14l5-5-5-5"/>
+          <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>

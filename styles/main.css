@@ -24,12 +24,28 @@ html, body {
 #brand-logo {
   position: fixed;
   top: max(16px, env(safe-area-inset-top));
-  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
   width: clamp(56px, 6.2vw, 90px);
+  z-index: 90;
+  display: block;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-user-drag: none;
+  user-select: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
+}
+#brand-logo img {
+  display: block;
+  width: 100%;
   height: auto;
-  z-index: 10;
   pointer-events: none;
   -webkit-user-drag: none;
+}
+#brand-logo:hover,
+#brand-logo:focus-visible {
+  transform: scale(1.06);
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.38));
+  outline: none;
 }
 
 #scene-frame {
@@ -39,7 +55,7 @@ html, body {
   flex: none;
 }
 
-#lab-bg, .layer-img, #students-overlay, #branch-overlay, #stem-prop-overlay {
+#lab-bg, .layer-img, #branch-overlay, #stem-prop-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -65,17 +81,6 @@ html, body {
   transform-origin: center bottom;
   will-change: transform;
 }
-
-#students-overlay { overflow: visible; pointer-events: none; z-index: 3; }
-
-.propeller-spin, .cosmetic-orbit-a, .cosmetic-orbit-b {
-  transform-box: fill-box;
-  transform-origin: center;
-  will-change: transform;
-}
-.propeller-spin { animation: spin-prop 1.4s ease-in-out infinite; }
-.cosmetic-orbit-a { animation: orbit-a 5.2s ease-in-out infinite; }
-.cosmetic-orbit-b { animation: orbit-b 4.4s ease-in-out infinite; }
 
 #bonsai-layer {
   position: absolute;
@@ -238,9 +243,6 @@ html, body {
 }
 #bloom-portal.is-active { animation: portal-expand 850ms cubic-bezier(0.32, 0, 0.18, 1) forwards; }
 
-@keyframes spin-prop { 0%, 100% { transform: rotate(-16deg) scaleX(1); } 50% { transform: rotate(16deg) scaleX(0.42); } }
-@keyframes orbit-a { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg); } 50% { transform: translate3d(0, -4px, 0) rotate(-8deg); } }
-@keyframes orbit-b { 0%, 100% { transform: translate3d(0, 0, 0) rotate(14deg); } 50% { transform: translate3d(0, -4px, 0) rotate(8deg); } }
 @keyframes branch-breathe { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
 @keyframes tablet-ping { 0%, 100% { opacity: 0.38; } 50% { opacity: 1; } }
 @keyframes sap-flow { 0% { stroke-dashoffset: var(--sap-len, 320); opacity: 0.25; } 50% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }
