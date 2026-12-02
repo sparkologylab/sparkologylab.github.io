@@ -8,7 +8,6 @@
   --cobalt: #0369A1;
   --cobalt-soft: #B3D2E3;
   --sky-accent: #74ACCB;
-  --sky-light: #93C5FD;
   --amber: #FBBF24;
   --amber-deep: #B45309;
   --surface-alabaster: #F8FAFC;
@@ -17,9 +16,7 @@
   --border-slate: #CBD5E1;
   --border-cool: #BDC6D2;
   --stage-bg: #0B1120;
-  --bar-bg: #111827;
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 ::selection {

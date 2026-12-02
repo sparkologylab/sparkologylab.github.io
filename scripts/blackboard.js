@@ -583,6 +583,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  document.getElementById('brand-logo')?.addEventListener('click', (e) => {
+    if (window.history.length > 1 && document.referrer) {
+      e.preventDefault();
+      window.history.back();
+    }
+  });
+
   resizeCanvases();
   renderColorWheel();
   syncPenColor();

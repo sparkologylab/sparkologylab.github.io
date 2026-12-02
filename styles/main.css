@@ -65,9 +65,9 @@ html, body {
   height: 100%;
 }
 
-.layer-img { pointer-events: none; -webkit-user-drag: none; }
-
 .layer-img {
+  pointer-events: none;
+  -webkit-user-drag: none;
   object-fit: contain;
   object-position: center bottom;
   will-change: opacity, transform;
