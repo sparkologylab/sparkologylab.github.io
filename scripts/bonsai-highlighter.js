@@ -19,8 +19,47 @@
       this.groups = new Map();
 
       stage.addEventListener('pointerup', (e) => {
-        if (!this.isLaunching && !e.target.closest('.branch-group')) this.clearActiveBranch();
+        if (!this.isLaunching && !e.target.closest('.branch-group') && !e.target.closest('#stem-tablet')) {
+          this.clearActiveBranch();
+        }
       });
+    }
+
+    bindStemTablet(tabletEl, url) {
+      if (!tabletEl) return;
+      this.tabletEl = tabletEl;
+      let down = null;
+      tabletEl.addEventListener('pointerdown', (e) => {
+        if (this.isLaunching || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        down = { x: e.clientX, y: e.clientY };
+      });
+      tabletEl.addEventListener('pointerup', (e) => {
+        if (!down || this.isLaunching) return;
+        const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+        down = null;
+        if (moved > 10) return;
+        const rect = tabletEl.getBoundingClientRect();
+        this.launchPortalAt(rect.left + rect.width / 2, rect.top + rect.height / 2, url);
+      });
+      tabletEl.addEventListener('keydown', (e) => {
+        if ((e.key !== 'Enter' && e.key !== ' ') || this.isLaunching) return;
+        e.preventDefault();
+        const rect = tabletEl.getBoundingClientRect();
+        this.launchPortalAt(rect.left + rect.width / 2, rect.top + rect.height / 2, url);
+      });
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) this.cancelLaunch();
+      });
+    }
+
+    updateTabletPlacement(progress) {
+      if (!this.tabletEl) return;
+      // Keep the tablet nestled inside the pot soil as the pot shifts between sapling (0..1) and mature (2..11) assets.
+      const t = Math.max(0, Math.min(1, progress - 1));
+      const x = (524 + 16 * t).toFixed(1);
+      const y = (482 + 80 * t).toFixed(1);
+      const scale = (0.74 - 0.08 * t).toFixed(3);
+      this.tabletEl.setAttribute('transform', `translate(${x}, ${y}) scale(${scale}) rotate(-5)`);
     }
 
     setClassData(classData) {
@@ -184,13 +223,18 @@
 
     launchBud(bud, budGroup) {
       if (this.isLaunching) return;
-      this.isLaunching = true;
       this.focusBud(bud, budGroup);
       this.kineticGlyphs.setBurstSpeed(2.2);
-      const o = this.toViewport(bud.x, bud.y);
-      this.bloomPortal.style.setProperty('--portal-x', `${o.x}px`);
-      this.bloomPortal.style.setProperty('--portal-y', `${o.y}px`);
       this.glyphRing.classList.add('is-blooming');
+      const o = this.toViewport(bud.x, bud.y);
+      this.launchPortalAt(o.x, o.y, bud.url);
+    }
+
+    launchPortalAt(x, y, url) {
+      if (this.isLaunching) return;
+      this.isLaunching = true;
+      this.bloomPortal.style.setProperty('--portal-x', `${x}px`);
+      this.bloomPortal.style.setProperty('--portal-y', `${y}px`);
       this.bloomPortal.classList.add('is-active');
 
       let done = false;
@@ -198,7 +242,7 @@
         if (done) return;
         done = true;
         this.kineticGlyphs.stop();
-        window.location.assign(bud.url);
+        window.location.assign(url);
       };
       this.bloomPortal.addEventListener('animationend', go, { once: true });
       setTimeout(go, 920);

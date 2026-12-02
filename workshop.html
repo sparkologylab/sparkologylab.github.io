@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hands-On Robotics Workshop — Sparkology Education Pvt. Ltd.</title>
+  <link rel="stylesheet" href="styles/workshop.css">
+  <script defer src="scripts/workshop.js"></script>
+</head>
+<body>
+  <div class="progress-rail" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+
+  <div class="deck-shell">
+    <main id="deck-stage" class="deck-stage">
+      <div id="slides-viewport" class="slides-viewport" aria-live="polite">
+
+        <!-- SLIDE 1 -->
+        <section class="slide slide--dark slide--cover is-active"
+          data-title="Hands-On Robotics Workshop"
+          data-notes="Welcome students to the hands-on Robotics Workshop and point to the 8 real obstacle-avoiding rovers lined up on the classroom table. Ask who has ever wondered how a self-driving car or Mars rover steers without a remote control."
+          data-sources="Uploaded classroom photo 1000095117.jpg; Workshop_final.pdf, Slide 1.">
+          <img class="cover-photo" src="assets/workshop/image22.png" alt="Classroom workshop table with 8 autonomous rovers and students">
+          <div class="cover-scrim" aria-hidden="true"></div>
+          <div class="cover-content">
+            <p class="cover-top-meta">Sparkology Education Pvt. Ltd. · Q4 2026 · Interactive Demo &amp; Build Guide</p>
+            <div class="cover-main">
+              <p class="cover-kicker">SPARKOLOGY EDUCATION PVT. LTD. · Q4 2026</p>
+              <div class="cover-rule" aria-hidden="true"></div>
+              <h1 class="cover-title">Hands-On Robotics Workshop</h1>
+              <p class="cover-subtitle">From Smart Machines to Self-Driving Rovers: How Robots Sense, Think, and Act</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section class="slide slide--alabaster"
+          data-title="What Actually Makes Something a Robot?"
+          data-notes="Pause here and take a live hand vote on each pair (A vs B, C vs D, E vs F) before clicking to the next slide for the reveal. Encourage students to explain why a motorized machine might NOT be a robot."
+          data-sources="Workshop_final.pdf, Slides 2–3.">
+          <header class="slide-header">
+            <p class="slide-eyebrow">ICEBREAKER CHALLENGE · SPOT THE BOT (ASK)</p>
+            <h2 class="slide-title">What Actually Makes Something a Robot?</h2>
+            <p class="slide-subtitle">You pass smart machines every day. Vote with your hands: which ones in each pair are true robots?</p>
+          </header>
+          <div class="grid-3">
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image12.png" alt="Pair 1: Home washing machine vs Factory welding arm"></div>
+              <h3 class="visual-card-title">Pair 1: Home vs. Factory</h3>
+              <p class="visual-card-body">A spins laundry on a fixed timer. B welds car frames with precision.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image7.png" alt="Pair 2: Kitchen oven vs Hospital surgical micro-bot"></div>
+              <h3 class="visual-card-title">Pair 2: Kitchen vs. Hospital</h3>
+              <p class="visual-card-body">C bakes food at a set dial heat. D guides steady keyhole surgery.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image6.png" alt="Pair 3: Mechanical loom vs Autonomous workshop rover"></div>
+              <h3 class="visual-card-title">Pair 3: Textile Mill vs. Lab Table</h3>
+              <p class="visual-card-body">E weaves cloth with gears. F scans our table with sound waves.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section class="slide slide--ice"
+          data-title="The Verdict: Why Only Half Are True Robots"
+          data-notes="Walk through each row so students see the pattern: A, C, and E follow blind, fixed routines, while B, D, and F sense changes and adjust their actions automatically."
+          data-sources="Workshop_final.pdf, Slides 2–3.">
+          <header class="slide-header">
+            <p class="slide-eyebrow">ICEBREAKER VERDICT · SPOT THE BOT (REVEAL)</p>
+            <h2 class="slide-title">The Verdict: Why Only Half Are True Robots</h2>
+            <p class="slide-subtitle">Electricity and spinning motors are not enough—a true robot must sense its world and adapt its plan</p>
+          </header>
+          <div class="table-wrap">
+            <table class="deck-table">
+              <thead>
+                <tr>
+                  <th>CANDIDATE MACHINE</th>
+                  <th>LIVE SENSORS?</th>
+                  <th>THINKING BRAIN?</th>
+                  <th>ADAPTS TO OBSTACLES?</th>
+                  <th>ENGINEERING VERDICT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A. Washing Machine</td>
+                  <td>No outside eyes</td>
+                  <td>Fixed clock timer</td>
+                  <td>Repeats blind cycle</td>
+                  <td><span class="verdict-pill verdict-pill--std">Standard Machine</span></td>
+                </tr>
+                <tr>
+                  <td>B. Factory Welding Arm</td>
+                  <td>Joint &amp; vision sensors</td>
+                  <td>Motion computer</td>
+                  <td>Tracks &amp; adjusts weld</td>
+                  <td><span class="verdict-pill verdict-pill--robot">True Robot</span></td>
+                </tr>
+                <tr>
+                  <td>C. Kitchen Oven</td>
+                  <td>Heat thermostat only</td>
+                  <td>Simple switch</td>
+                  <td>Cannot steer or adapt</td>
+                  <td><span class="verdict-pill verdict-pill--std">Standard Machine</span></td>
+                </tr>
+                <tr>
+                  <td>D. Surgical Micro-Bot</td>
+                  <td>3D cameras &amp; force</td>
+                  <td>Tremor-filter CPU</td>
+                  <td>Guides steady tools</td>
+                  <td><span class="verdict-pill verdict-pill--robot">True Robot</span></td>
+                </tr>
+                <tr>
+                  <td>E. Mechanical Loom</td>
+                  <td>Zero sensors</td>
+                  <td>Gears &amp; belts only</td>
+                  <td>Jams if thread snaps</td>
+                  <td><span class="verdict-pill verdict-pill--std">Standard Machine</span></td>
+                </tr>
+                <tr>
+                  <td>F. Our Workshop Rover</td>
+                  <td>40 kHz sonar eyes</td>
+                  <td>Arduino Uno R3</td>
+                  <td>Brakes &amp; turns solo</td>
+                  <td><span class="verdict-pill verdict-pill--robot">True Robot</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section class="slide slide--alabaster"
+          data-title="The Word 'Robot' Came From a 1920 Play!"
+          data-notes="Share the fun twist that 'Robot' comes from literature (Karel & Josef Čapek's 1920 play Rossum's Universal Robots), yet mechanical automata go back 2,400 years to Archytas and da Vinci."
+          data-sources="Workshop_final.pdf, Slides 4–5; https://en.wikipedia.org/wiki/Leonardo%27s_robot ; https://www.smithsonianmag.com/arts-culture/a-brief-history-of-robot-birds-77235415/">
+          <div class="split-grid">
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">SCI-FI ORIGIN STORY &amp; ANCIENT PIONEERS</p>
+                <h2 class="slide-title">The Word 'Robot' Came From a 1920 Play!</h2>
+                <p class="slide-subtitle">Two Czech brothers coined the word in Prague—long after ancient inventors built self-moving machines</p>
+              </header>
+              <div class="bullet-stack">
+                <p class="bullet-item"><strong>1920 — R.U.R. Play:</strong> Josef Čapek coined <strong>Robot</strong> from Old Czech robota (forced labor) for Karel's hit play after rejecting Latin Labori.</p>
+                <p class="bullet-item"><strong>c. 400 BC — Archytas' Steam Dove:</strong> Ancient Greek wooden bird that flew nearly <strong>200 meters</strong> along a wire using compressed steam.</p>
+                <p class="bullet-item"><strong>c. 1495 — Leonardo's Robot Knight:</strong> Armored humanoid driven by internal gears and pulleys to sit up, wave, and lift its visor.</p>
+                <p class="bullet-item"><strong>1948–1949 — Grey Walter's Tortoises:</strong> Elmer &amp; Elsie used light sensors and <strong>2 analog neurons</strong> to dodge obstacles solo.</p>
+              </div>
+            </div>
+            <div class="split-media-col">
+              <img src="assets/workshop/image8.png" alt="Historical robot milestones from R.U.R., Archytas' Steam Dove, Leonardo's Knight, and Grey Walter's Tortoises">
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section class="slide slide--ice"
+          data-title="What Is a Robot? The Sense–Think–Act Loop"
+          data-notes="Have students repeat 'Sense, Think, Act' and point to their own eyes (Sense), brain (Think), and legs (Act) to anchor how our robot's HC-SR04, Arduino Uno, and BO motors work."
+          data-sources="Workshop_final.pdf, Slide 3.">
+          <div class="split-grid">
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">THE CORE ENGINEERING DEFINITION</p>
+                <h2 class="slide-title">What Is a Robot? The Sense–Think–Act Loop</h2>
+                <p class="slide-subtitle">Every autonomous robot—from a home vacuum to a Mars rover—runs this 3-step loop nonstop</p>
+              </header>
+              <div class="sta-list">
+                <div class="sta-row">
+                  <img src="assets/workshop/image1.png" alt="Sensor icon">
+                  <div>
+                    <h3>1. SENSE (The Robot's Eyes &amp; Ears)</h3>
+                    <p>Scans the real world live using ultrasonic sound waves, infrared (IR) beams, LiDAR lasers, or cameras to measure distance and spot obstacles.</p>
+                  </div>
+                </div>
+                <div class="sta-row">
+                  <img src="assets/workshop/image5.png" alt="Microcontroller brain icon">
+                  <div>
+                    <h3>2. THINK (The Microcontroller Brain)</h3>
+                    <p>Reads sensor numbers on a silicon chip (like our 16 MHz Arduino Uno) and runs if/else code rules in milliseconds to pick the safest move.</p>
+                  </div>
+                </div>
+                <div class="sta-row">
+                  <img src="assets/workshop/image19.png" alt="Motor and actuators icon">
+                  <div>
+                    <h3>3. ACT (The Motors &amp; Muscles)</h3>
+                    <p>Fires motor drivers, wheeled gearmotors, and servo joints to brake, turn, and steer around obstacles without a human touching a remote.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="split-media-col">
+              <img src="assets/workshop/image10.png" alt="The Sense–Think–Act loop diagram">
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section class="slide slide--alabaster"
+          data-title="Standard Machines vs. Autonomous Robots"
+          data-notes="Highlight the RC toy car vs. our obstacle-avoiding rover: an RC car looks like our rover, but if you close your eyes and push the joystick forward, it crashes into the wall. Our rover stops itself!"
+          data-sources="Workshop_final.pdf, Slide 3.">
+          <header class="slide-header">
+            <p class="slide-eyebrow">THE CORE DIFFERENCE · OPEN LOOP VS. CLOSED LOOP</p>
+            <h2 class="slide-title">Standard Machines vs. Autonomous Robots</h2>
+            <p class="slide-subtitle">A microwave, an RC toy car, and our workshop rover all use batteries and motors—here is how they differ</p>
+          </header>
+          <div class="compare-grid">
+            <section class="compare-panel">
+              <div class="compare-panel-head">
+                <img src="assets/workshop/image4.png" alt="Standard machines icon">
+                <h3>Standard Machines</h3>
+              </div>
+              <ul>
+                <li><strong>Blind Execution:</strong> Repeats the exact same fixed cycle even if an obstacle blocks its path.</li>
+                <li><strong>Human-Dependent Control:</strong> Needs a person pressing buttons, flipping switches, or steering a remote.</li>
+                <li><strong>Zero Senses or Adaptation:</strong> Cannot measure distance, detect walls, or rewrite its own plan.</li>
+                <li><strong>Everyday Examples:</strong> Washing machines, electric ovens, elevators, power drills, and RC toy cars.</li>
+              </ul>
+            </section>
+            <section class="compare-panel">
+              <div class="compare-panel-head">
+                <img src="assets/workshop/image2.png" alt="Autonomous robots icon">
+                <h3>Autonomous Robots</h3>
+              </div>
+              <ul>
+                <li><strong>Live Environmental Sensing:</strong> Uses sonar, LiDAR, infrared, or camera sensors to scan continuously.</li>
+                <li><strong>Self-Driving Decisions:</strong> Processes live sensor data on a microcontroller brain without a human pilot.</li>
+                <li><strong>Instant Physical Adaptation:</strong> Brakes when an object is closer than 20 cm and steers into open space.</li>
+                <li><strong>Real-World Examples:</strong> Obstacle-avoiding rovers, smart vacuums, warehouse AMRs, and Mars rovers.</li>
+              </ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section class="slide slide--ice"
+          data-title="Arduino Uno R3 Pin Architecture"
+          data-notes="Hold up an Arduino Uno R3 board and point out the USB port (for uploading code), the ATmega328P DIP chip in the socket, Digital Pins 0–13 along the top, and Power/Analog pins along the bottom."
+          data-sources="Workshop_final.pdf, Slide 8; Grade10_Unit1.pdf.">
+          <div class="split-grid split-grid--media-left">
+            <div class="split-media-col">
+              <img src="assets/workshop/image17.png" alt="Arduino Uno R3 pinout architecture diagram">
+            </div>
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">MEET THE ROBOT'S BRAIN · HARDWARE OVERVIEW</p>
+                <h2 class="slide-title">Arduino Uno R3 Pin Architecture</h2>
+                <p class="slide-subtitle">Your robot's nervous system—clocking 16 million instructions per second (16 MHz)</p>
+              </header>
+              <div class="bullet-stack">
+                <p class="bullet-item"><strong>ATmega328P Silicon Brain:</strong> The 28-pin chip that stores your C++ code and runs the Sense–Think–Act loop on 5V power.</p>
+                <p class="bullet-item"><strong>Digital I/O (Pins 0–13):</strong> 14 fast switches for LEDs and motors; 6 PWM (~) pins act like a smooth speed throttle.</p>
+                <p class="bullet-item"><strong>Analog Inputs (A0–A5):</strong> 6 sensory nerves that read smooth signals (light, temperature, voltage) on a 0–1023 scale.</p>
+                <p class="bullet-item"><strong>Power &amp; Ground Rails:</strong> Supplies regulated 5V and 3.3V energy to sensors, plus shared GND pins to complete circuits.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section class="slide slide--alabaster"
+          data-title="The Expanding Scope of Robotics"
+          data-notes="Connect classroom robotics to future careers: whether a student loves agriculture, medicine, cars, or space exploration, modern robotics is transforming every single field."
+          data-sources="Workshop_final.pdf, Slide 6.">
+          <header class="slide-header">
+            <p class="slide-eyebrow">EVOLUTION &amp; FUTURE OF AUTOMATION</p>
+            <h2 class="slide-title">The Expanding Scope of Robotics</h2>
+            <p class="slide-subtitle">Before our live demo, see where the exact same Sense–Think–Act loop is transforming life right now</p>
+          </header>
+          <div class="grid-3">
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image13.png" alt="Agricultural drones and smart factory AMRs"></div>
+              <h3 class="visual-card-title">Farms &amp; Smart Factories</h3>
+              <p class="visual-card-body">Agri-drones cut water waste by 40%, while AMRs sort boxes 24/7.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image15.png" alt="Surgical robots, exosuits, and humanoids"></div>
+              <h3 class="visual-card-title">Healthcare &amp; Humanoids</h3>
+              <p class="visual-card-body">Surgical bots aid doctors, exosuits help patients, and humanoids walk.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image3.png" alt="Self-driving 3D LiDAR shuttle and physical AI"></div>
+              <h3 class="visual-card-title">Self-Driving &amp; Physical AI</h3>
+              <p class="visual-card-body">3D LiDAR shuttles dodge street traffic while AI brains learn tasks.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 9 -->
+        <section class="slide slide--ice"
+          data-title="How Our Workshop Robot Scales to Industry"
+          data-notes="Emphasize that what students are learning today is not a toy—it is the exact engineering foundation behind warehouse AMRs, ADAS emergency braking, and Mars rovers 225M km away."
+          data-sources="Workshop_final.pdf, Slides 2, 6, 14.">
+          <header class="slide-header">
+            <p class="slide-eyebrow">FROM CLASSROOM BENCH TO INDUSTRIAL AI</p>
+            <h2 class="slide-title">How Our Workshop Robot Scales to Industry</h2>
+            <p class="slide-subtitle">Every advanced robot on Earth uses scaled-up versions of the exact parts sitting on our table today</p>
+          </header>
+          <div class="grid-6">
+            <article class="white-card">
+              <div class="white-card-head"><img src="assets/workshop/image1.png" alt="Sonar to 3D LiDAR icon"><h3>Sonar to 3D LiDAR</h3></div>
+              <p>40 kHz HC-SR04 sound pulses scale up to 3D laser LiDAR on city pods.</p>
+            </article>
+            <article class="white-card">
+              <div class="white-card-head"><img src="assets/workshop/image5.png" alt="Arduino to Edge AI icon"><h3>Arduino to Edge AI</h3></div>
+              <p>Our 16 MHz ATmega328P chip scales up to multi-core AI vision boards.</p>
+            </article>
+            <article class="white-card">
+              <div class="white-card-head"><img src="assets/workshop/image19.png" alt="H-Bridge to EV Drives icon"><h3>H-Bridge to EV Drives</h3></div>
+              <p>Our L293D / L298N motor driver scales up to high-power EV inverters.</p>
+            </article>
+            <article class="white-card">
+              <div class="white-card-head"><img src="assets/workshop/image20.png" alt="180 degree servo icon"><h3>180° Servo Turrets</h3></div>
+              <p>Our SG90 scanning neck scales up to 3-axis stabilized drone gimbals.</p>
+            </article>
+            <article class="white-card">
+              <div class="white-card-head"><img src="assets/workshop/image9.png" alt="Warehouse AMRs icon"><h3>Warehouse AMRs</h3></div>
+              <p>Helper carts dodge workers and shelves in busy aisles 24/7.</p>
+            </article>
+            <article class="white-card">
+              <div class="white-card-head"><img src="assets/workshop/image14.png" alt="Mars Explorer Rovers icon"><h3>Mars Explorer Rovers</h3></div>
+              <p>225M km from Earth, NASA rovers spot craters and steer solo.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 10 -->
+        <section class="slide slide--alabaster"
+          data-title="Meet Our Autonomous Rover Fleet!"
+          data-notes="Invite students to gather around the demo table shown in the photo. Point out the wooden chassis, the 4 yellow geared motors, the stacked blue L293D motor shield on the Arduino Uno, the purple 18650 battery pack, and the rotating ultrasonic head."
+          data-sources="Uploaded classroom photo 1000095117.jpg; Workshop_final.pdf, Slides 7, 9.">
+          <div class="split-grid">
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">LIVE DEMONSTRATION &amp; BUILD CHALLENGE</p>
+                <h2 class="slide-title">Meet Our Autonomous Rover Fleet!</h2>
+              </header>
+              <div class="bullet-stack">
+                <p class="bullet-item"><strong>Eyes (HC-SR04 Sonar):</strong> Fires 40 kHz sound pulses to measure distance.</p>
+                <p class="bullet-item"><strong>Brain (Arduino Uno R3):</strong> Runs our C++ obstacle-avoidance loop.</p>
+                <p class="bullet-item"><strong>Muscles &amp; Neck:</strong> Motor Shield spins 4 BO wheels; SG90 pans 180°.</p>
+              </div>
+              <div class="stat-pair">
+                <div class="stat-box">
+                  <div class="stat-num">40 kHz</div>
+                  <div class="stat-label">ultrasonic sonar sound frequency</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">20 cm</div>
+                  <div class="stat-label">automatic emergency stop threshold</div>
+                </div>
+              </div>
+            </div>
+            <div class="split-media-col">
+              <img src="assets/workshop/image24.png" alt="Workshop fleet of 8 autonomous 4WD rovers and close-up of Arduino Uno, shield, HC-SR04, and SG90">
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 11 -->
+        <section class="slide slide--ice"
+          data-title="How Our Robot Sees with Sound Waves"
+          data-notes="Walk students through the sonar equation on the callout bar: sound travels at 340 m/s (0.034 cm per microsecond). Because the stopwatch measures the round trip (there and back), we divide by 2 to get the true distance in centimeters."
+          data-sources="Workshop_final.pdf, Slides 9, 12; https://microcontrollerslab.com/make-obstacle-avoidance-robot-using-arduino/">
+          <header class="slide-header">
+            <p class="slide-eyebrow">LIVE DEMO SCIENCE · BAT-SONAR ECHOLOCATION</p>
+            <h2 class="slide-title">How Our Robot Sees with Sound Waves</h2>
+            <p class="slide-subtitle">Bats fly in pitch darkness and submarines navigate underwater using echolocation—our robot does the exact same math!</p>
+          </header>
+          <div class="grid-4">
+            <article class="sonar-card">
+              <img src="assets/workshop/image23.png" alt="Ultrasonic ping icon">
+              <div class="sonar-metric">40 kHz</div>
+              <h3>1. Ultrasonic Ping</h3>
+              <p>Trig pin fires an invisible sound burst.</p>
+            </article>
+            <article class="sonar-card">
+              <img src="assets/workshop/image21.png" alt="Echo polling icon">
+              <div class="sonar-metric">50 ms</div>
+              <h3>2. Echo Polling</h3>
+              <p>Checks distance 20 times per second.</p>
+            </article>
+            <article class="sonar-card">
+              <img src="assets/workshop/image11.png" alt="Brake zone icon">
+              <div class="sonar-metric">20 cm</div>
+              <h3>3. Brake Zone</h3>
+              <p>Stops motors if an object is &lt; 20 cm.</p>
+            </article>
+            <article class="sonar-card">
+              <img src="assets/workshop/image20.png" alt="Servo sweep icon">
+              <div class="sonar-metric">180°</div>
+              <h3>4. Servo Sweep</h3>
+              <p>Scans 60° Right &amp; 120° Left to steer.</p>
+            </article>
+          </div>
+          <div class="formula-bar">
+            Sonar Distance Formula: &nbsp;Distance (cm) = (Echo Time in µs × 0.034 cm/µs) ÷ 2 &nbsp;&nbsp;(Divided by 2 for the round trip!)
+          </div>
+        </section>
+
+        <!-- SLIDE 12 -->
+        <section class="slide slide--alabaster"
+          data-title="Obstacle Avoidance Robot — Visual Parts Guide"
+          data-notes="Hold up each physical part from the kit box as you review the 3 pairs so students can recognize the HC-SR04 cylinders, the Arduino Uno, the motor driver, the yellow BO geared motors, the blue SG90 micro servo, and the 18650 battery holder."
+          data-sources="Workshop_final.pdf, Slide 10; Final Equipment List spreadsheet.">
+          <header class="slide-header">
+            <p class="slide-eyebrow">HARDWARE COMPONENTS · LIST OF PARTS</p>
+            <h2 class="slide-title">Obstacle Avoidance Robot — Visual Parts Guide</h2>
+            <p class="slide-subtitle">All the main electronic modules, sensors, motors, batteries, and wheels used to build our rover</p>
+          </header>
+          <div class="grid-3">
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image16.png" alt="HC-SR04 ultrasonic sensor and Arduino Uno R3"></div>
+              <h3 class="visual-card-title">1. Sonar Eyes &amp; Brain</h3>
+              <p class="visual-card-body">HC-SR04 times sound echoes; Arduino Uno R3 runs the C++ code.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image18.png" alt="Motor driver, BO geared motors, and SG90 micro servo"></div>
+              <h3 class="visual-card-title">2. Driver, Motors &amp; Servo</h3>
+              <p class="visual-card-body">Driver powers the BO wheels; SG90 servo turns the sensor 180°.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image27.png" alt="7.4V to 12V Li-ion battery pack and wheeled chassis kit"></div>
+              <h3 class="visual-card-title">3. Battery &amp; Chassis Kit</h3>
+              <p class="visual-card-body">7.4V–12V Li-ion pack powers the robot on a sturdy wheeled base.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 13 -->
+        <section class="slide slide--ice"
+          data-title="Robot Circuit Connections"
+          data-notes="Point out both driver setups shown in the schematic: the top Fritzing diagram shows the stacked L293D Motor Shield used on our 8 classroom rovers (M1–M4 motor terminals), while the bottom legend compares it side-by-side with the standalone L298N H-bridge module."
+          data-sources="Workshop_final.pdf, Slide 11; https://projecthub.arduino.cc/parushbansal007/arduino-obstacle-avoiding-car-473e4d ; https://www.hackster.io/hda-robotics/project-1-2wd-obstacle-avoiding-robot-390ef8">
+          <div class="split-grid split-grid--media-left">
+            <div class="split-media-col">
+              <img src="assets/workshop/image25.png" alt="Robot circuit schematic comparing L293D shield and L298N H-Bridge module">
+            </div>
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">SYSTEM WIRING &amp; SCHEMATIC</p>
+                <h2 class="slide-title">Robot Circuit Connections</h2>
+                <p class="slide-subtitle">How the Arduino brain, distance sensor, servo, motor driver, and battery connect</p>
+              </header>
+              <div class="bullet-stack">
+                <p class="bullet-item"><strong>1. Sensor &amp; Servo Pins:</strong> HC-SR04 VCC &amp; GND go to 5V &amp; GND; Trig &amp; Echo go to D8 &amp; D9 (or A0/A1). Servo goes to Pin D10.</p>
+                <p class="bullet-item"><strong>2. L293D Shield (Option A):</strong> Stacks onto Arduino Uno R3; screw Left BO Motors into M1/M4 and Right Motors into M2/M3.</p>
+                <p class="bullet-item"><strong>3. L298N Module (Option B):</strong> Wire IN1–IN4 to Pins D4–D7, connect motors to OUT1–OUT4, and keep ENA/ENB jumpers on.</p>
+                <p class="bullet-item"><strong>4. Power &amp; Common GND:</strong> Battery sends 7.4V–12V to the driver block, sharing 5V and common GND with Arduino.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 14 -->
+        <section class="slide slide--alabaster"
+          data-title="Pin-by-Pin Wiring Cheat Sheet for Your Build"
+          data-notes="Remind students of the #1 troubleshooting rule in robotics: always verify that Battery GND, Motor Driver GND, and Arduino GND are connected together (Common Ground), and never power hungry DC motors directly from an Arduino digital pin."
+          data-sources="Workshop_final.pdf, Slide 11; https://microcontrollerslab.com/make-obstacle-avoidance-robot-using-arduino/">
+          <header class="slide-header">
+            <p class="slide-eyebrow">PINOUT REFERENCE TABLE · ZERO-MISTAKE WIRING</p>
+            <h2 class="slide-title">Pin-by-Pin Wiring Cheat Sheet for Your Build</h2>
+            <p class="slide-subtitle">Use this table at your workbench to verify every wire before turning on the battery switch</p>
+          </header>
+          <div class="table-wrap">
+            <table class="deck-table">
+              <thead>
+                <tr>
+                  <th>ROBOT MODULE</th>
+                  <th>MODULE PIN / WIRE</th>
+                  <th>L293D SHIELD CONNECTION</th>
+                  <th>L298N MODULE CONNECTION</th>
+                  <th>WHAT THIS WIRE DOES</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>HC-SR04 Sonar</td>
+                  <td>VCC &amp; GND</td>
+                  <td>Shield +5V &amp; GND rails</td>
+                  <td>Arduino 5V &amp; GND</td>
+                  <td>Powers the 40 kHz sonar eyes</td>
+                </tr>
+                <tr>
+                  <td>HC-SR04 Sonar</td>
+                  <td>Trig &amp; Echo</td>
+                  <td>Pins A0 &amp; A1 (or D8/D9)</td>
+                  <td>Arduino Pins D8 &amp; D9</td>
+                  <td>Sends ping &amp; times echo bounce</td>
+                </tr>
+                <tr>
+                  <td>SG90 Micro Servo</td>
+                  <td>Orange / Red / Brown</td>
+                  <td>SERVO_1 header (Pin D10)</td>
+                  <td>Pin D10 / 5V / GND</td>
+                  <td>Rotates sensor neck 60° to 120°</td>
+                </tr>
+                <tr>
+                  <td>Drive Motors</td>
+                  <td>Left &amp; Right Wires</td>
+                  <td>Screw terminals M1–M4</td>
+                  <td>OUT1/OUT2 &amp; OUT3/OUT4</td>
+                  <td>Spins left &amp; right wheels</td>
+                </tr>
+                <tr>
+                  <td>Motor Direction</td>
+                  <td>Control Inputs</td>
+                  <td>Built-in shift register</td>
+                  <td>IN1–IN4 to Pins D4–D7</td>
+                  <td>Sets forward, reverse &amp; turn</td>
+                </tr>
+                <tr>
+                  <td>Battery Pack</td>
+                  <td>7.4V–12V (+ / -)</td>
+                  <td>EXT_PWR block via switch</td>
+                  <td>12V Input &amp; Common GND</td>
+                  <td>Supplies high motor current</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SLIDE 15 -->
+        <section class="slide slide--ice"
+          data-title="Code Execution Flowchart"
+          data-notes="Trace the arrows on the flowchart with the class: Start/Setup -> Move Forward -> Read HC-SR04 -> Is D < 20 cm? When NO, loop right back to Move Forward. When YES, Halt Motors -> Servo Scan Array -> Is L > R? -> Turn Left or Turn Right -> loop back to Move Forward!"
+          data-sources="Workshop_final.pdf, Slide 12; https://www.researchgate.net/figure/The-Algorithm-Flowchart-Diagram-of-The-Obstacle-avoiding-Robot-Car-Based-on-Arduino_fig8_329042229">
+          <div class="split-grid">
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">SOFTWARE LOGIC &amp; EXECUTION CONTROL</p>
+                <h2 class="slide-title">Code Execution Flowchart</h2>
+                <p class="slide-subtitle">A step-by-step thinking loop that runs every 50 milliseconds so the robot drives itself</p>
+              </header>
+              <div class="bullet-stack">
+                <p class="bullet-item"><strong>1. Main Loop &amp; Sensor Polling:</strong> Checks distance ahead every <strong>50 milliseconds</strong> by firing a ping on D8, listening on D9, and converting echo time into cm.</p>
+                <p class="bullet-item"><strong>2. Threshold Check (&lt; 20 cm):</strong> Checks if (distance &lt; 20). If <strong>NO</strong>, the path is clear and the robot keeps driving forward.</p>
+                <p class="bullet-item"><strong>3. Emergency Halt:</strong> If <strong>YES</strong> (obstacle closer than 20 cm), the Arduino immediately sets all motor pins LOW to brake.</p>
+                <p class="bullet-item"><strong>4. Servo Sweep &amp; Smart Turn:</strong> Rotates the SG90 servo to <strong>60° (Right)</strong> and <strong>120° (Left)</strong>, compares leftDist &gt; rightDist, and turns into open space!</p>
+              </div>
+            </div>
+            <div class="split-media-col">
+              <img src="assets/workshop/image32.png" alt="Arduino C++ code execution flowchart and servo scan angles diagram">
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 16 -->
+        <section class="slide slide--alabaster"
+          data-title="Obstacle Avoidance Robot — Step-by-Step Assembly"
+          data-notes="Before students flip the battery switch in Stage 4, have them lift the robot's wheels off the table and place a hand 15 cm in front of the HC-SR04 to verify the wheels stop and the servo sweeps right (60°) and left (120°)."
+          data-sources="Workshop_final.pdf, Slide 13.">
+          <div class="split-grid">
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">ASSEMBLY &amp; HARDWARE INTEGRATION</p>
+                <h2 class="slide-title">Obstacle Avoidance Robot — Step-by-Step Assembly</h2>
+              </header>
+              <div class="step-list">
+                <div class="step-row">
+                  <div class="step-badge">1</div>
+                  <div>
+                    <h3>Chassis, Motors &amp; Driver Setup</h3>
+                    <p>Bolt BO motors to base; mount Arduino &amp; driver.</p>
+                  </div>
+                </div>
+                <div class="step-row">
+                  <div class="step-badge">2</div>
+                  <div>
+                    <h3>Servo Neck &amp; Sonar Assembly</h3>
+                    <p>Fix SG90 at front and clip HC-SR04 facing 90°.</p>
+                  </div>
+                </div>
+                <div class="step-row">
+                  <div class="step-badge">3</div>
+                  <div>
+                    <h3>Signal &amp; Battery Power Wiring</h3>
+                    <p>Wire D8/D9, D10, motors, and 7.4V–12V battery.</p>
+                  </div>
+                </div>
+                <div class="step-row">
+                  <div class="step-badge">4</div>
+                  <div>
+                    <h3>USB Code Flash &amp; 20 cm Test</h3>
+                    <p>Upload code via USB and test the 20 cm stop!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="split-media-col">
+              <img src="assets/workshop/image29.png" alt="Six-step hardware assembly photo guide">
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 17 -->
+        <section class="slide slide--ice"
+          data-title="Level Up: Cool Projects to Build Next"
+          data-notes="Encourage students to pick their favorite next project: the 180° Ultrasonic Radar uses the exact same HC-SR04 + SG90 servo already mounted on their robot!"
+          data-sources="Workshop_final.pdf, Slide 15.">
+          <header class="slide-header">
+            <p class="slide-eyebrow">YOUR NEXT BUILD CHALLENGES · MAKER PORTFOLIO</p>
+            <h2 class="slide-title">Level Up: Cool Projects to Build Next</h2>
+            <p class="slide-subtitle">Reuse your Arduino Uno, sensors, and motors from today's workshop to build these upgrades next</p>
+          </header>
+          <div class="grid-3">
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image26.png" alt="Line follower robot and Bluetooth RC car"></div>
+              <h3 class="visual-card-title">1. Line Follower &amp; Bluetooth</h3>
+              <p class="visual-card-body">Follow black racing tracks with IR sensors or pilot via HC-05 phone app.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image28.png" alt="180 degree ultrasonic radar and smart plant watering robot"></div>
+              <h3 class="visual-card-title">2. 180° Radar &amp; Plant Bot</h3>
+              <p class="visual-card-body">Map objects on a live laptop radar screen or auto-water plants 24/7.</p>
+            </article>
+            <article class="visual-card">
+              <div class="visual-card-media"><img src="assets/workshop/image31.png" alt="RFID keycard lock and self-balancing robot"></div>
+              <h3 class="visual-card-title">3. RFID Lock &amp; Balancing Bot</h3>
+              <p class="visual-card-body">Unlock doors with MFRC522 keycards or balance on 2 wheels with MPU6050.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SLIDE 18 -->
+        <section class="slide slide--dark"
+          data-title="Thank You, Future Robot Engineers!"
+          data-notes="Transition from the slides to the live table demonstration with all 8 rovers. Invite students to test the 20 cm hand-stop reflex and ask questions about the circuit and code."
+          data-sources="Workshop_final.pdf, Slide 16; Uploaded classroom photo 1000095117.jpg.">
+          <div class="split-grid">
+            <div class="split-text-col">
+              <header class="slide-header">
+                <p class="slide-eyebrow">SPARKOLOGY EDUCATION PVT. LTD. · Q4 2026</p>
+                <h2 class="slide-title">Thank You, Future Robot Engineers!</h2>
+                <p class="slide-subtitle">Keep Tinkering · Keep Coding · Keep Building — Time for Live Q&amp;A and Hands-On Table Testing!</p>
+              </header>
+              <div class="step-list">
+                <div class="step-row">
+                  <div class="step-badge">1</div>
+                  <div>
+                    <p><strong>Live Test 1 — The 20 cm Hand Wall</strong> — Hold your palm 20 cm in front of the HC-SR04 eyes and watch the rover brake and scan left &amp; right.</p>
+                  </div>
+                </div>
+                <div class="step-row">
+                  <div class="step-badge">2</div>
+                  <div>
+                    <p><strong>Live Test 2 — Table Maze Challenge</strong> — Place books on the workshop table and watch our 8 autonomous rovers navigate the maze solo.</p>
+                  </div>
+                </div>
+                <div class="step-row">
+                  <div class="step-badge">3</div>
+                  <div>
+                    <p><strong>Bonus Code Upgrade — 30 cm Reflex</strong> — Change the C++ threshold from 20 cm to 30 cm and compare how much earlier the robot steers!</p>
+                  </div>
+                </div>
+              </div>
+              <p class="slide-footer">SPARKOLOGY EDUCATION PVT. LTD. · Q4 2026</p>
+            </div>
+            <div class="split-media-col">
+              <img src="assets/workshop/image30.png" alt="Completed Arduino obstacle-avoiding rover on workbench">
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 19 -->
+        <section class="slide slide--dark"
+          data-title="Sources & Workshop References"
+          data-notes="Complete list of workshop primary materials and external engineering references."
+          data-sources="https://docs.google.com/presentation/d/1AW1rXYIJDIbrO_ASdOE3hFL5ey1axJPttpD1lhXy8NI/edit ; https://projecthub.arduino.cc/parushbansal007/arduino-obstacle-avoiding-car-473e4d ; https://microcontrollerslab.com/make-obstacle-avoidance-robot-using-arduino/ ; https://www.hackster.io/hda-robotics/project-1-2wd-obstacle-avoiding-robot-390ef8 ; https://www.researchgate.net/figure/The-Algorithm-Flowchart-Diagram-of-The-Obstacle-avoiding-Robot-Car-Based-on-Arduino_fig8_329042229 ; https://en.wikipedia.org/wiki/Leonardo%27s_robot ; https://www.smithsonianmag.com/arts-culture/a-brief-history-of-robot-birds-77235415/">
+          <header class="slide-header">
+            <p class="slide-eyebrow">REFERENCES</p>
+            <h2 class="slide-title">Sources &amp; Workshop References</h2>
+          </header>
+          <ul class="ref-list">
+            <li>Sparkology Education Pvt. Ltd. — Robotics Workshop Deck &amp; Classroom Build Assets (Q4 2026)</li>
+            <li>Arduino Project Hub — Obstacle Avoiding Car using L293D Motor Driver Shield &amp; HC-SR04</li>
+            <li>Microcontrollers Lab — How to Make Obstacle Avoiding Robot Using Arduino &amp; Ultrasonic Sensor</li>
+            <li>Hackster.io (HDA Robotics) — 2WD Obstacle Avoiding Robot Fritzing Schematic &amp; Code</li>
+            <li>ResearchGate — Algorithm &amp; Flowchart Diagram of Obstacle-Avoiding Robot Car Based on Arduino</li>
+            <li>Wikipedia — Leonardo's Robot (c. 1495 Mechanical Knight Automaton)</li>
+            <li>Smithsonian Magazine — A Brief History of Robot Birds (Archytas' c. 400 BC Steam-Powered Dove)</li>
+          </ul>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

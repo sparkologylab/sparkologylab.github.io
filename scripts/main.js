@@ -18,6 +18,7 @@
       bloomPortal: document.getElementById('bloom-portal'),
       kineticGlyphs: new KineticGlyphRenderer(document.getElementById('glyph-canvas')),
     });
+    highlighter.bindStemTablet(document.getElementById('stem-tablet'), 'workshop.html');
 
     new SwipeEngine({
       stage,
@@ -25,13 +26,17 @@
       bonsaiB: document.getElementById('bonsai-b'),
       classes: CURRICULUM_CLASSES,
       initialIndex,
-      onProgress: (p) => cosmetics.update(p),
+      onProgress: (p) => {
+        cosmetics.update(p);
+        highlighter.updateTabletPlacement(p);
+      },
       onSwipeStart: () => {
         highlighter.cancelLaunch();
         highlighter.clearActiveBranch();
       },
       onClassSettled: (i) => {
         cosmetics.update(i);
+        highlighter.updateTabletPlacement(i);
         highlighter.setClassData(CURRICULUM_CLASSES[i]);
       },
     });

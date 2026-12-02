@@ -39,7 +39,7 @@ html, body {
   flex: none;
 }
 
-#lab-bg, .layer-img, #students-overlay, #branch-overlay {
+#lab-bg, .layer-img, #students-overlay, #branch-overlay, #stem-prop-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -87,6 +87,46 @@ html, body {
 }
 
 #branch-overlay { overflow: visible; z-index: 4; }
+#stem-prop-overlay { overflow: visible; z-index: 5; pointer-events: none; }
+
+#stem-tablet {
+  cursor: pointer;
+  pointer-events: all;
+  transform-box: fill-box;
+  transform-origin: center;
+  outline: none;
+  transition: filter 220ms ease;
+}
+#stem-tablet .tablet-shadow { fill: rgba(8, 18, 12, 0.52); }
+#stem-tablet .tablet-stand { fill: #334155; stroke: #1d2428; stroke-width: 2; stroke-linejoin: round; }
+#stem-tablet .tablet-body { fill: #1e293b; stroke: #1d2428; stroke-width: 2.6; }
+#stem-tablet .tablet-bezel { fill: #293548; }
+#stem-tablet .tablet-cam { fill: #64748b; }
+#stem-tablet .tablet-btn { fill: #475569; stroke: #1d2428; stroke-width: 1.2; }
+#stem-tablet .tablet-screen { fill: #0c1f16; stroke: #39ff7a; stroke-width: 1.4; }
+#stem-tablet .tablet-wave {
+  fill: none;
+  stroke: #39ff7a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  animation: tablet-ping 2.2s ease-in-out infinite;
+}
+#stem-tablet .tablet-wave-outer { opacity: 0.55; animation-delay: 280ms; }
+#stem-tablet .tablet-rover-body { fill: #39ff7a; stroke: #081c10; stroke-width: 1.2; }
+#stem-tablet .tablet-rover-mast { fill: #dcffe8; stroke: #081c10; stroke-width: 1.1; }
+#stem-tablet .tablet-rover-neck { stroke: #dcffe8; stroke-width: 2; }
+#stem-tablet .tablet-wheel { fill: #fbbf24; stroke: #1d2428; stroke-width: 1.3; }
+#stem-tablet .tablet-spark { fill: #fbbf24; }
+#stem-tablet:hover,
+#stem-tablet:focus-visible {
+  filter: drop-shadow(0 0 12px rgba(57, 255, 122, 0.85)) drop-shadow(0 0 24px rgba(48, 255, 118, 0.45));
+}
+#stem-tablet:hover .tablet-screen,
+#stem-tablet:focus-visible .tablet-screen {
+  fill: #112e20;
+  stroke: #dcffe8;
+}
+
 .bonsai-frame { transition: filter 220ms ease; }
 #bonsai-layer.has-active-branch .bonsai-frame { filter: brightness(0.80) saturate(0.88); }
 
@@ -202,6 +242,7 @@ html, body {
 @keyframes orbit-a { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg); } 50% { transform: translate3d(0, -4px, 0) rotate(-8deg); } }
 @keyframes orbit-b { 0%, 100% { transform: translate3d(0, 0, 0) rotate(14deg); } 50% { transform: translate3d(0, -4px, 0) rotate(8deg); } }
 @keyframes branch-breathe { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+@keyframes tablet-ping { 0%, 100% { opacity: 0.38; } 50% { opacity: 1; } }
 @keyframes sap-flow { 0% { stroke-dashoffset: var(--sap-len, 320); opacity: 0.25; } 50% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }
 @keyframes bud-bloom-launch { 0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } 45% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.42); } 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(2.2); } }
 @keyframes portal-expand { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 0.45; transform: scale(6); } 100% { opacity: 1; transform: scale(165); } }
