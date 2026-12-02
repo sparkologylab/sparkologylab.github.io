@@ -1,0 +1,203 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #141714;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+#stage.is-dragging { cursor: grabbing; }
+
+#scene-frame {
+  position: relative;
+  width: max(100vw, calc(100dvh * (1376 / 768)));
+  height: max(100dvh, calc(100vw * (768 / 1376)));
+  flex: none;
+}
+
+#lab-bg, .layer-img, #students-overlay, #branch-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#lab-bg, .layer-img { pointer-events: none; -webkit-user-drag: none; }
+#lab-bg { object-fit: cover; }
+
+.layer-img {
+  object-fit: contain;
+  object-position: center bottom;
+  will-change: opacity, transform;
+}
+
+#students-layer {
+  position: absolute;
+  left: 8.6%;
+  bottom: 0;
+  width: 26.2%;
+  height: 67.5%;
+  pointer-events: none;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+#students-overlay { overflow: visible; pointer-events: none; z-index: 3; }
+
+.propeller-spin, .cosmetic-orbit-a, .cosmetic-orbit-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+.propeller-spin { animation: spin-prop 1.4s ease-in-out infinite; }
+.cosmetic-orbit-a { animation: orbit-a 5.2s ease-in-out infinite; }
+.cosmetic-orbit-b { animation: orbit-b 4.4s ease-in-out infinite; }
+
+#bonsai-layer {
+  position: absolute;
+  right: 0.4%;
+  bottom: 0;
+  width: 61.5%;
+  height: 86.2%;
+  transform-origin: center bottom;
+}
+
+#branch-overlay { overflow: visible; z-index: 4; }
+.bonsai-frame { transition: filter 220ms ease; }
+#bonsai-layer.has-active-branch .bonsai-frame { filter: brightness(0.80) saturate(0.88); }
+
+.branch-group { cursor: pointer; }
+.branch-hit { fill: transparent; pointer-events: all; }
+
+.branch-aura {
+  fill: rgba(45, 255, 118, 0.10);
+  stroke: transparent;
+  stroke-width: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.branch-group.is-active .branch-aura {
+  fill: rgba(48, 255, 118, 0.26);
+  stroke: rgba(120, 255, 165, 0.92);
+  filter: drop-shadow(0 0 12px rgba(48, 255, 118, 0.85)) drop-shadow(0 0 26px rgba(24, 235, 96, 0.55));
+  will-change: opacity;
+  animation: branch-breathe 2.6s ease-in-out infinite;
+}
+
+.branch-sap {
+  fill: none;
+  stroke: #8affb2;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px #39ff7a);
+}
+.branch-group.is-active .branch-sap {
+  opacity: 0.95;
+  animation: sap-flow 1.3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.twig-stem {
+  fill: none;
+  stroke: rgba(132, 255, 174, 0.85);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.branch-group.is-active .twig-stem { opacity: 1; }
+
+.twig-bud-group {
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.25);
+  transition: opacity 240ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.branch-group.is-active .twig-bud-group { opacity: 1; pointer-events: all; transform: scale(1); }
+
+.bud-halo {
+  fill: rgba(45, 255, 118, 0.22);
+  stroke: rgba(112, 255, 160, 0.9);
+  stroke-width: 2;
+  transition: fill 200ms ease, stroke-width 200ms ease;
+}
+.bud-core { fill: #dcffe8; filter: drop-shadow(0 0 8px #39ff7a); transition: fill 200ms ease; }
+.twig-bud-group:hover .bud-halo, .twig-bud-group.is-focused .bud-halo {
+  fill: rgba(57, 255, 122, 0.42);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 14px rgba(57, 255, 122, 0.95));
+}
+.twig-bud-group:hover .bud-core, .twig-bud-group.is-focused .bud-core { fill: #ffffff; }
+
+#glyph-ring {
+  position: fixed;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(14, 34, 22, 0.86), rgba(8, 18, 12, 0.92));
+  border: 1.5px solid rgba(98, 255, 152, 0.85);
+  box-shadow: 0 0 22px rgba(42, 255, 118, 0.45), inset 0 0 18px rgba(42, 255, 118, 0.18);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.55);
+  transition: opacity 200ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
+}
+#glyph-ring.is-visible { opacity: 1; transform: scale(1); }
+#glyph-ring.is-blooming { animation: bud-bloom-launch 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+#glyph-canvas { width: 76px; height: 76px; display: block; }
+
+#bloom-portal {
+  position: fixed;
+  left: var(--portal-x, 70%);
+  top: var(--portal-y, 50%);
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(215, 255, 228, 0.96) 0%, rgba(48, 255, 118, 0.82) 38%, rgba(8, 28, 16, 0.98) 78%);
+  opacity: 0;
+  transform: scale(0.1);
+  pointer-events: none;
+  z-index: 30;
+}
+#bloom-portal.is-active { animation: portal-expand 850ms cubic-bezier(0.32, 0, 0.18, 1) forwards; }
+
+@keyframes spin-prop { 0%, 100% { transform: rotate(-16deg) scaleX(1); } 50% { transform: rotate(16deg) scaleX(0.42); } }
+@keyframes orbit-a { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg); } 50% { transform: translate3d(0, -4px, 0) rotate(-8deg); } }
+@keyframes orbit-b { 0%, 100% { transform: translate3d(0, 0, 0) rotate(14deg); } 50% { transform: translate3d(0, -4px, 0) rotate(8deg); } }
+@keyframes branch-breathe { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+@keyframes sap-flow { 0% { stroke-dashoffset: var(--sap-len, 320); opacity: 0.25; } 50% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }
+@keyframes bud-bloom-launch { 0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } 45% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.42); } 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(2.2); } }
+@keyframes portal-expand { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 0.45; transform: scale(6); } 100% { opacity: 1; transform: scale(165); } }
+
+@media (max-aspect-ratio: 105/100) {
+  #scene-frame { width: 100vw; height: 100dvh; }
+  #lab-bg { object-position: 42% center; }
+  #students-layer { left: 1%; width: 43vw; height: 55dvh; }
+  #bonsai-layer { right: -1%; width: 67vw; height: 58dvh; }
+}
