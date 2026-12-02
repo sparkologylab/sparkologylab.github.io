@@ -21,15 +21,18 @@ html, body {
 }
 #stage.is-dragging { cursor: grabbing; }
 
-#brand-logo {
+#stage #brand-logo {
   position: fixed;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  width: clamp(56px, 6.2vw, 90px);
+  left: calc(50vw + 0.37605 * max(100vw, calc(100dvh * (1280 / 720))));
+  top: calc(50dvh + 0.2794 * max(100dvh, calc(100vw * (720 / 1280))));
+  right: auto;
+  bottom: auto;
+  width: calc(0.06875 * max(100vw, calc(100dvh * (1280 / 720))));
   z-index: 90;
   display: block;
   cursor: pointer;
   pointer-events: auto;
+  transform-origin: 49.6% 35.5%;
   -webkit-user-drag: none;
   user-select: none;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
@@ -50,25 +53,30 @@ html, body {
 
 #scene-frame {
   position: relative;
-  width: max(100vw, calc(100dvh * (1376 / 768)));
-  height: max(100dvh, calc(100vw * (768 / 1376)));
+  width: max(100vw, calc(100dvh * (1280 / 720)));
+  height: max(100dvh, calc(100vw * (720 / 1280)));
   flex: none;
 }
 
-#lab-bg, .layer-img, #branch-overlay, #stem-prop-overlay {
+#bonsai-layer, .layer-img, #branch-overlay, #stem-prop-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-#lab-bg, .layer-img { pointer-events: none; -webkit-user-drag: none; }
-#lab-bg { object-fit: cover; }
+.layer-img { pointer-events: none; -webkit-user-drag: none; }
 
 .layer-img {
   object-fit: contain;
   object-position: center bottom;
   will-change: opacity, transform;
+}
+
+.bonsai-frame {
+  z-index: 1;
+  object-fit: cover;
+  object-position: center center;
 }
 
 #students-layer {
@@ -77,18 +85,10 @@ html, body {
   bottom: 0;
   width: 26.2%;
   height: 67.5%;
+  z-index: 3;
   pointer-events: none;
   transform-origin: center bottom;
   will-change: transform;
-}
-
-#bonsai-layer {
-  position: absolute;
-  right: 0.4%;
-  bottom: 0;
-  width: 61.5%;
-  height: 86.2%;
-  transform-origin: center bottom;
 }
 
 #branch-overlay { overflow: visible; z-index: 4; }
@@ -250,8 +250,22 @@ html, body {
 @keyframes portal-expand { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 0.45; transform: scale(6); } 100% { opacity: 1; transform: scale(165); } }
 
 @media (max-aspect-ratio: 105/100) {
-  #scene-frame { width: 100vw; height: 100dvh; }
-  #lab-bg { object-position: 42% center; }
-  #students-layer { left: 1%; width: 43vw; height: 55dvh; }
-  #bonsai-layer { right: -1%; width: 67vw; height: 58dvh; }
+  #stage #brand-logo {
+    left: auto;
+    top: auto;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: clamp(56px, 14vw, 84px);
+    transform-origin: center;
+  }
+  #scene-frame {
+    width: calc(100dvh * (1280 / 720));
+    height: 100dvh;
+    transform: translateX(-18%);
+  }
+  #students-layer {
+    left: calc(68% - 49vw);
+    width: min(40vw, 310px);
+    height: min(50dvh, 95vw);
+  }
 }

@@ -13,9 +13,9 @@
     style.textContent =
       '#brand-logo{' +
       'position:fixed;' +
-      'top:max(16px,env(safe-area-inset-top));' +
-      'right:max(16px,env(safe-area-inset-right));' +
-      'width:clamp(56px,6.2vw,90px);' +
+      'right:max(16px,5.52vw,env(safe-area-inset-right));' +
+      'bottom:max(16px,5.31dvh,env(safe-area-inset-bottom));' +
+      'width:clamp(56px,6.875vw,110px);' +
       'z-index:90;' +
       'display:block;' +
       'cursor:pointer;' +
@@ -46,10 +46,10 @@
       anchor = document.createElement('a');
       anchor.id = 'brand-logo';
       anchor.href = isBlackboard ? new URL('index.html', baseUrl).href : blackboardHref;
-      anchor.setAttribute('aria-label', 'Spark Educational ERP');
+      anchor.setAttribute('aria-label', 'Sparkology Labs');
       const img = document.createElement('img');
       img.src = logoSrc;
-      img.alt = 'Spark Educational ERP';
+      img.alt = 'Sparkology Labs';
       anchor.appendChild(img);
       document.body.appendChild(anchor);
     }

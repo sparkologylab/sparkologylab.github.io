@@ -61,11 +61,11 @@ html, body {
   opacity: 1;
 }
 
-#brand-logo {
+body #brand-logo {
   position: fixed;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  width: clamp(56px, 6.2vw, 90px);
+  right: max(16px, 5.52vw, env(safe-area-inset-right));
+  bottom: max(16px, 5.31dvh, env(safe-area-inset-bottom));
+  width: clamp(56px, 6.875vw, 110px);
   z-index: 90;
   display: block;
   cursor: pointer;
@@ -293,6 +293,13 @@ html, body {
   color: var(--ink-muted);
   min-width: 22px;
   text-align: right;
+}
+
+@media (max-width: 760px) {
+  body #brand-logo {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
+  }
 }
 
 @media (max-width: 520px) {

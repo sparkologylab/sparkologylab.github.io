@@ -54,11 +54,11 @@
 
     updateTabletPlacement(progress) {
       if (!this.tabletEl) return;
-      // Keep the tablet nestled inside the pot soil as the pot shifts between sapling (0..1) and mature (2..11) assets.
-      const t = Math.max(0, Math.min(1, progress - 1));
-      const x = (524 + 16 * t).toFixed(1);
-      const y = (482 + 80 * t).toFixed(1);
-      const scale = (0.74 - 0.08 * t).toFixed(3);
+      // Keep the tablet nestled at the bottom of the stem on top of the soil across sapling and mature stages.
+      const t = Math.max(0, Math.min(1, (progress - 3) / 4));
+      const x = (912 - 36 * t).toFixed(1);
+      const y = (511 + 3 * t).toFixed(1);
+      const scale = (0.70 - 0.02 * t).toFixed(3);
       this.tabletEl.setAttribute('transform', `translate(${x}, ${y}) scale(${scale}) rotate(-5)`);
     }
 
