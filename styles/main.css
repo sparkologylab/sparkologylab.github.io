@@ -73,6 +73,12 @@ html, body {
   will-change: opacity, transform;
 }
 
+.bg-video {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+
 .bonsai-frame {
   z-index: 1;
   object-fit: cover;

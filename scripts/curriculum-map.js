@@ -251,10 +251,12 @@
     ];
   };
 
+  const STUDENT_PAIR_ORDER = [1, 7, 2, 8, 3, 9, 4, 10, 5, 11, 12, 6];
+
   (global.Spark = global.Spark || {}).CURRICULUM_CLASSES = Array.from({ length: 12 }, (_, idx) => {
     const num = idx + 1;
     const pad = String(num).padStart(2, '0');
-    const pairPad = String(Math.ceil(num / 2)).padStart(2, '0');
+    const pairPad = String(STUDENT_PAIR_ORDER[idx]).padStart(2, '0');
     return {
       bonsaiSrc: `assets/bonsai/class-${pad}.webp`,
       studentsSrc: `assets/students/pair-${pairPad}.webp`,

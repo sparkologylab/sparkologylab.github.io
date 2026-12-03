@@ -6,6 +6,11 @@
     const initialIndex = num >= 1 && num <= CURRICULUM_CLASSES.length ? num - 1 : 0;
 
     const stage = document.getElementById('stage');
+    const bgVideo = document.getElementById('lab-bg-video');
+    if (bgVideo) {
+      bgVideo.muted = true;
+      bgVideo.play().catch(() => {});
+    }
     const highlighter = new BonsaiHighlighter({
       stage,
       bonsaiLayer: document.getElementById('bonsai-layer'),
