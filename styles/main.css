@@ -58,11 +58,15 @@ html, body {
   flex: none;
 }
 
-#bonsai-layer, .layer-img, #branch-overlay, #stem-prop-overlay {
+#bonsai-layer, .layer-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+#bonsai-layer {
+  z-index: 1;
 }
 
 .layer-img {
@@ -81,8 +85,9 @@ html, body {
 
 .bonsai-frame {
   z-index: 1;
-  object-fit: cover;
-  object-position: center center;
+  display: block;
+  pointer-events: auto;
+  touch-action: none;
 }
 
 #students-layer {
@@ -96,119 +101,6 @@ html, body {
   transform-origin: center bottom;
   will-change: transform;
 }
-
-#branch-overlay { overflow: visible; z-index: 4; }
-#stem-prop-overlay { overflow: visible; z-index: 5; pointer-events: none; }
-
-#stem-tablet {
-  cursor: pointer;
-  pointer-events: all;
-  transform-box: fill-box;
-  transform-origin: center;
-  outline: none;
-  transition: filter 220ms ease;
-}
-#stem-tablet .tablet-shadow { fill: rgba(8, 18, 12, 0.52); }
-#stem-tablet .tablet-stand { fill: #334155; stroke: #1d2428; stroke-width: 2; stroke-linejoin: round; }
-#stem-tablet .tablet-body { fill: #1e293b; stroke: #1d2428; stroke-width: 2.6; }
-#stem-tablet .tablet-bezel { fill: #293548; }
-#stem-tablet .tablet-cam { fill: #64748b; }
-#stem-tablet .tablet-btn { fill: #475569; stroke: #1d2428; stroke-width: 1.2; }
-#stem-tablet .tablet-screen { fill: #0c1f16; stroke: #39ff7a; stroke-width: 1.4; }
-#stem-tablet .tablet-wave {
-  fill: none;
-  stroke: #39ff7a;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  animation: tablet-ping 2.2s ease-in-out infinite;
-}
-#stem-tablet .tablet-wave-outer { opacity: 0.55; animation-delay: 280ms; }
-#stem-tablet .tablet-rover-body { fill: #39ff7a; stroke: #081c10; stroke-width: 1.2; }
-#stem-tablet .tablet-rover-mast { fill: #dcffe8; stroke: #081c10; stroke-width: 1.1; }
-#stem-tablet .tablet-rover-neck { stroke: #dcffe8; stroke-width: 2; }
-#stem-tablet .tablet-wheel { fill: #fbbf24; stroke: #1d2428; stroke-width: 1.3; }
-#stem-tablet .tablet-spark { fill: #fbbf24; }
-#stem-tablet:hover,
-#stem-tablet:focus-visible {
-  filter: drop-shadow(0 0 12px rgba(57, 255, 122, 0.85)) drop-shadow(0 0 24px rgba(48, 255, 118, 0.45));
-}
-#stem-tablet:hover .tablet-screen,
-#stem-tablet:focus-visible .tablet-screen {
-  fill: #112e20;
-  stroke: #dcffe8;
-}
-
-.bonsai-frame { transition: filter 220ms ease; }
-#bonsai-layer.has-active-branch .bonsai-frame { filter: brightness(0.80) saturate(0.88); }
-
-.branch-group { cursor: pointer; }
-.branch-hit { fill: transparent; pointer-events: all; }
-
-.branch-aura {
-  fill: rgba(45, 255, 118, 0.10);
-  stroke: transparent;
-  stroke-width: 3;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 220ms ease;
-}
-.branch-group.is-active .branch-aura {
-  fill: rgba(48, 255, 118, 0.26);
-  stroke: rgba(120, 255, 165, 0.92);
-  filter: drop-shadow(0 0 12px rgba(48, 255, 118, 0.85)) drop-shadow(0 0 26px rgba(24, 235, 96, 0.55));
-  will-change: opacity;
-  animation: branch-breathe 2.6s ease-in-out infinite;
-}
-
-.branch-sap {
-  fill: none;
-  stroke: #8affb2;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  opacity: 0;
-  pointer-events: none;
-  filter: drop-shadow(0 0 8px #39ff7a);
-}
-.branch-group.is-active .branch-sap {
-  opacity: 0.95;
-  animation: sap-flow 1.3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
-}
-
-.twig-stem {
-  fill: none;
-  stroke: rgba(132, 255, 174, 0.85);
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 240ms ease, stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.branch-group.is-active .twig-stem { opacity: 1; }
-
-.twig-bud-group {
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.25);
-  transition: opacity 240ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.branch-group.is-active .twig-bud-group { opacity: 1; pointer-events: all; transform: scale(1); }
-
-.bud-halo {
-  fill: rgba(45, 255, 118, 0.22);
-  stroke: rgba(112, 255, 160, 0.9);
-  stroke-width: 2;
-  transition: fill 200ms ease, stroke-width 200ms ease;
-}
-.bud-core { fill: #dcffe8; filter: drop-shadow(0 0 8px #39ff7a); transition: fill 200ms ease; }
-.twig-bud-group:hover .bud-halo, .twig-bud-group.is-focused .bud-halo {
-  fill: rgba(57, 255, 122, 0.42);
-  stroke-width: 3;
-  filter: drop-shadow(0 0 14px rgba(57, 255, 122, 0.95));
-}
-.twig-bud-group:hover .bud-core, .twig-bud-group.is-focused .bud-core { fill: #ffffff; }
 
 #glyph-ring {
   position: fixed;
@@ -249,9 +141,6 @@ html, body {
 }
 #bloom-portal.is-active { animation: portal-expand 850ms cubic-bezier(0.32, 0, 0.18, 1) forwards; }
 
-@keyframes branch-breathe { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
-@keyframes tablet-ping { 0%, 100% { opacity: 0.38; } 50% { opacity: 1; } }
-@keyframes sap-flow { 0% { stroke-dashoffset: var(--sap-len, 320); opacity: 0.25; } 50% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0.35; } }
 @keyframes bud-bloom-launch { 0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } 45% { opacity: 1; transform: translate3d(0, 0, 0) scale(1.42); } 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(2.2); } }
 @keyframes portal-expand { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 0.45; transform: scale(6); } 100% { opacity: 1; transform: scale(165); } }
 

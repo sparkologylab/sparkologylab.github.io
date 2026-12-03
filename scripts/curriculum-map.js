@@ -1,272 +1,334 @@
 (function (global) {
-  const saplingBranches = (cls, tall) => {
-    const dy = tall ? -8 : 0;
+  const STUDENT_PAIR_ORDER = [1, 7, 2, 8, 3, 9, 4, 10, 5, 11, 12, 6];
+
+  const FRUIT_CATALOG = {
+    pendulum:   { glyph: 'pendulum', file: 'pendulum.html' },
+    matter:     { glyph: 'atom',     file: 'matter.html' },
+    patterns:   { glyph: 'geometry', file: 'patterns.html' },
+    motion:     { glyph: 'rover',    file: 'motion.html' },
+    gears:      { glyph: 'gears',    file: 'gears.html' },
+    geometry:   { glyph: 'geometry', file: 'geometry.html' },
+    rover:      { glyph: 'rover',    file: 'rover.html' },
+    kinematics: { glyph: 'robotArm', file: 'kinematics.html' },
+    waves:      { glyph: 'wave',     file: 'waves.html' },
+    functions:  { glyph: 'parabola', file: 'functions.html' },
+    atomic:     { glyph: 'atom',     file: 'atomic.html' },
+    molecular:  { glyph: 'helix',    file: 'molecular.html' },
+    neural:     { glyph: 'neural',   file: 'neural-net.html' },
+    vision:     { glyph: 'optics',   file: 'vision.html' },
+    gradient:   { glyph: 'parabola', file: 'gradient.html' },
+    cells:      { glyph: 'cell',     file: 'cells.html' },
+    genetics:   { glyph: 'helix',    file: 'genetics.html' },
+    circuits:   { glyph: 'wave',     file: 'circuits.html' },
+    sensors:    { glyph: 'neural',   file: 'sensors.html' },
+    actuators:  { glyph: 'gears',    file: 'actuators.html' },
+    optics:     { glyph: 'optics',   file: 'optics.html' },
+    calculus:   { glyph: 'parabola', file: 'calculus.html' },
+    control:    { glyph: 'robotArm', file: 'control.html' },
+  };
+
+  const makeFruits = (pad, branchId, specs) =>
+    specs.map(([key, u, angleOffset, drop], idx) => {
+      const item = FRUIT_CATALOG[key];
+      return {
+        id: `${branchId}-${key}-${idx}`,
+        branchId,
+        glyph: item.glyph,
+        url: `sims/class-${pad}/${item.file}`,
+        u,
+        angleOffset,
+        drop,
+      };
+    });
+
+  // 3D branch layouts use polar azimuth (radians around Y, 0 = front-right),
+  // startY (normalized trunk height 0..1), reach (horizontal extension), rise (vertical tip lift),
+  // and curveBias (organic twist).
+  const saplingBranches = (pad, num) => {
+    const extra = num >= 2 ? [['optics', 0.85, 0.35, 0.08]] : [];
     return [
       {
         id: 'stem-foundations',
-        regionPath: `M 880 ${395 + dy} C 874 ${345 + dy} 892 ${312 + dy} 916 ${314 + dy} C 940 ${316 + dy} 950 ${354 + dy} 938 ${395 + dy} Z`,
-        sapPath: `M 912 490 Q 912 ${420 + dy} 912 ${340 + dy}`,
-        buds: [
-          { x: 904, y: 342 + dy, glyph: 'pendulum', url: `sims/class-${cls}/pendulum.html` },
-          { x: 926, y: 374 + dy, glyph: 'atom', url: `sims/class-${cls}/matter.html` },
-        ],
+        azimuth: -0.55,
+        startY: 0.62,
+        reach: 0.34,
+        rise: 0.24,
+        twist: 0.14,
+        fruits: makeFruits(pad, 'stem-foundations', [
+          ['pendulum', 0.65, -0.35, 0.09],
+          ['matter', 0.92, 0.3, 0.08],
+          ...extra,
+        ]),
       },
       {
         id: 'logic-making',
-        regionPath: `M 868 ${438 + dy} C 864 ${402 + dy} 888 ${388 + dy} 916 ${388 + dy} C 944 ${388 + dy} 962 ${406 + dy} 956 ${438 + dy} C 938 ${454 + dy} 886 ${454 + dy} 868 ${438 + dy} Z`,
-        sapPath: `M 912 490 Q 922 ${455 + dy} 936 ${420 + dy}`,
-        buds: [
-          { x: 888, y: 422 + dy, glyph: 'geometry', url: `sims/class-${cls}/patterns.html` },
-          { x: 938, y: 420 + dy, glyph: 'rover', url: `sims/class-${cls}/motion.html` },
-        ],
+        azimuth: 2.35,
+        startY: 0.50,
+        reach: 0.38,
+        rise: 0.18,
+        twist: -0.16,
+        fruits: makeFruits(pad, 'logic-making', [
+          ['patterns', 0.68, -0.3, 0.09],
+          ['motion', 0.94, 0.28, 0.08],
+        ]),
       },
     ];
   };
 
-  const youngBranches = (cls, isClass4) => {
-    const dy = isClass4 ? -52 : 0;
+  const youngBranches = (pad, num) => {
+    const extraMech = num >= 4 ? [['waves', 0.56, 0.35, 0.10]] : [];
+    const extraRobo = num >= 4 ? [['actuators', 0.58, -0.34, 0.10]] : [];
     return [
       {
         id: 'mechanics',
-        regionPath: 'M 832 436 C 826 402 850 382 882 384 C 904 388 912 412 904 438 C 884 452 846 452 832 436 Z',
-        sapPath: 'M 910 490 Q 894 446 864 416',
-        buds: [
-          { x: 854, y: 416, glyph: 'pendulum', url: `sims/class-${cls}/pendulum.html` },
-          { x: 886, y: 412, glyph: 'gears', url: `sims/class-${cls}/gears.html` },
-        ],
+        azimuth: 2.85,
+        startY: 0.44,
+        reach: 0.72,
+        rise: 0.16,
+        twist: -0.22,
+        fruits: makeFruits(pad, 'mechanics', [
+          ['pendulum', 0.72, -0.26, 0.11],
+          ['gears', 0.94, 0.22, 0.10],
+          ...extraMech,
+        ]),
       },
       {
         id: 'math',
-        regionPath: `M 868 ${362 + dy} C 864 ${308 + dy} 886 ${280 + dy} 912 ${280 + dy} C 938 ${280 + dy} 952 ${312 + dy} 944 ${362 + dy} C 924 ${376 + dy} 886 ${376 + dy} 868 ${362 + dy} Z`,
-        sapPath: `M 910 490 Q 912 ${410 + dy * 0.5} 910 ${316 + dy}`,
-        buds: [
-          { x: 896, y: 316 + dy, glyph: 'geometry', url: `sims/class-${cls}/geometry.html` },
-          { x: 924, y: 334 + dy, glyph: 'atom', url: `sims/class-${cls}/matter.html` },
-        ],
+        azimuth: 0.85,
+        startY: 0.66,
+        reach: 0.58,
+        rise: 0.30,
+        twist: 0.18,
+        fruits: makeFruits(pad, 'math', [
+          ['geometry', 0.68, -0.28, 0.10],
+          ['matter', 0.92, 0.28, 0.10],
+        ]),
       },
       {
         id: 'robotics',
-        regionPath: 'M 914 438 C 912 406 934 386 968 386 C 992 388 1002 412 992 438 C 972 454 930 452 914 438 Z',
-        sapPath: 'M 910 490 Q 930 448 962 418',
-        buds: [
-          { x: 942, y: 418, glyph: 'rover', url: `sims/class-${cls}/rover.html` },
-          { x: 974, y: 416, glyph: 'robotArm', url: `sims/class-${cls}/kinematics.html` },
-        ],
+        azimuth: -0.35,
+        startY: 0.48,
+        reach: 0.75,
+        rise: 0.15,
+        twist: 0.24,
+        fruits: makeFruits(pad, 'robotics', [
+          ['rover', 0.74, -0.22, 0.11],
+          ['kinematics', 0.95, 0.24, 0.10],
+          ...extraRobo,
+        ]),
       },
     ];
   };
 
-  const midBranches = (cls, isClass6) => {
-    if (!isClass6) {
-      return [
-        {
-          id: 'mechanics',
-          regionPath: 'M 776 348 C 774 320 806 310 842 318 C 868 326 874 352 856 364 C 824 372 782 368 776 348 Z',
-          sapPath: 'M 892 486 Q 876 392 818 342',
-          buds: [
-            { x: 798, y: 342, glyph: 'pendulum', url: `sims/class-${cls}/pendulum.html` },
-            { x: 838, y: 340, glyph: 'gears', url: `sims/class-${cls}/gears.html` },
-          ],
-        },
-        {
-          id: 'math',
-          regionPath: 'M 804 268 C 804 242 832 234 862 242 C 880 250 882 276 864 286 C 838 292 808 286 804 268 Z',
-          sapPath: 'M 892 430 Q 888 320 838 264',
-          buds: [
-            { x: 824, y: 264, glyph: 'geometry', url: `sims/class-${cls}/geometry.html` },
-            { x: 856, y: 266, glyph: 'parabola', url: `sims/class-${cls}/functions.html` },
-          ],
-        },
-        {
-          id: 'ai',
-          regionPath: 'M 852 204 C 852 162 874 150 900 156 C 924 164 930 202 918 228 C 894 240 858 232 852 204 Z',
-          sapPath: 'M 892 360 Q 894 260 888 190',
-          buds: [
-            { x: 874, y: 188, glyph: 'neural', url: `sims/class-${cls}/neural-net.html` },
-            { x: 904, y: 202, glyph: 'optics', url: `sims/class-${cls}/vision.html` },
-          ],
-        },
-        {
-          id: 'matter',
-          regionPath: 'M 896 244 C 898 220 924 214 950 222 C 966 230 966 254 946 262 C 922 268 898 260 896 244 Z',
-          sapPath: 'M 892 310 Q 912 268 932 242',
-          buds: [
-            { x: 918, y: 242, glyph: 'atom', url: `sims/class-${cls}/atomic.html` },
-            { x: 944, y: 240, glyph: 'helix', url: `sims/class-${cls}/molecular.html` },
-          ],
-        },
-        {
-          id: 'biology',
-          regionPath: 'M 902 308 C 904 282 938 274 976 282 C 998 290 1002 316 984 328 C 952 336 908 328 902 308 Z',
-          sapPath: 'M 894 378 Q 928 332 954 304',
-          buds: [
-            { x: 936, y: 304, glyph: 'cell', url: `sims/class-${cls}/cells.html` },
-            { x: 970, y: 304, glyph: 'helix', url: `sims/class-${cls}/genetics.html` },
-          ],
-        },
-        {
-          id: 'robotics',
-          regionPath: 'M 908 394 C 912 366 956 358 1004 368 C 1028 378 1028 404 1006 414 C 966 420 916 414 908 394 Z',
-          sapPath: 'M 894 468 Q 934 416 972 390',
-          buds: [
-            { x: 948, y: 392, glyph: 'robotArm', url: `sims/class-${cls}/kinematics.html` },
-            { x: 992, y: 390, glyph: 'rover', url: `sims/class-${cls}/rover.html` },
-          ],
-        },
-      ];
-    }
-
+  const midBranches = (pad, num) => {
+    const grow = num >= 6 ? 1.15 : 1.0;
+    const extraMech = num >= 6 ? [['waves', 0.54, 0.38, 0.11]] : [];
+    const extraRobo = num >= 6 ? [['actuators', 0.56, -0.36, 0.11]] : [];
     return [
       {
         id: 'mechanics',
-        regionPath: 'M 690 344 C 692 314 736 304 792 316 C 818 324 820 352 798 366 C 756 376 700 368 690 344 Z',
-        sapPath: 'M 870 484 Q 828 386 742 338',
-        buds: [
-          { x: 718, y: 338, glyph: 'pendulum', url: `sims/class-${cls}/pendulum.html` },
-          { x: 774, y: 336, glyph: 'gears', url: `sims/class-${cls}/gears.html` },
-        ],
+        azimuth: 2.95,
+        startY: 0.40,
+        reach: 1.02 * grow,
+        rise: 0.08,
+        twist: -0.28,
+        fruits: makeFruits(pad, 'mechanics', [
+          ['pendulum', 0.72, -0.25, 0.12],
+          ['gears', 0.95, 0.20, 0.11],
+          ...extraMech,
+        ]),
       },
       {
         id: 'math',
-        regionPath: 'M 730 256 C 734 226 776 218 820 228 C 844 238 844 264 824 276 C 788 284 738 276 730 256 Z',
-        sapPath: 'M 870 398 Q 842 302 776 250',
-        buds: [
-          { x: 756, y: 250, glyph: 'geometry', url: `sims/class-${cls}/geometry.html` },
-          { x: 804, y: 252, glyph: 'parabola', url: `sims/class-${cls}/functions.html` },
-        ],
-      },
-      {
-        id: 'matter',
-        regionPath: 'M 792 184 C 796 156 828 148 860 158 C 878 168 878 194 860 206 C 832 214 796 204 792 184 Z',
-        sapPath: 'M 870 318 Q 866 230 828 182',
-        buds: [
-          { x: 814, y: 182, glyph: 'atom', url: `sims/class-${cls}/atomic.html` },
-          { x: 850, y: 184, glyph: 'helix', url: `sims/class-${cls}/molecular.html` },
-        ],
+        azimuth: 2.05,
+        startY: 0.58,
+        reach: 0.84 * grow,
+        rise: 0.14,
+        twist: 0.22,
+        fruits: makeFruits(pad, 'math', [
+          ['geometry', 0.68, -0.28, 0.11],
+          ['functions', 0.93, 0.26, 0.11],
+        ]),
       },
       {
         id: 'ai',
-        regionPath: 'M 838 134 C 844 96 876 86 908 96 C 932 108 934 146 914 166 C 884 176 842 162 838 134 Z',
-        sapPath: 'M 874 260 Q 882 180 882 126',
-        buds: [
-          { x: 866, y: 126, glyph: 'neural', url: `sims/class-${cls}/neural-net.html` },
-          { x: 898, y: 132, glyph: 'optics', url: `sims/class-${cls}/vision.html` },
-        ],
+        azimuth: 0.92,
+        startY: 0.82,
+        reach: 0.58 * grow,
+        rise: 0.28,
+        twist: -0.15,
+        fruits: makeFruits(pad, 'ai', [
+          ['neural', 0.64, -0.30, 0.11],
+          ['vision', 0.92, 0.30, 0.10],
+        ]),
+      },
+      {
+        id: 'matter',
+        azimuth: -1.65,
+        startY: 0.70,
+        reach: 0.74 * grow,
+        rise: 0.16,
+        twist: 0.20,
+        fruits: makeFruits(pad, 'matter', [
+          ['atomic', 0.68, -0.26, 0.11],
+          ['molecular', 0.94, 0.24, 0.11],
+        ]),
       },
       {
         id: 'biology',
-        regionPath: 'M 896 298 C 902 270 950 264 1002 276 C 1028 286 1032 314 1006 326 C 966 334 904 322 896 298 Z',
-        sapPath: 'M 878 340 Q 934 308 994 298',
-        buds: [
-          { x: 944, y: 298, glyph: 'cell', url: `sims/class-${cls}/cells.html` },
-          { x: 996, y: 296, glyph: 'helix', url: `sims/class-${cls}/genetics.html` },
-        ],
+        azimuth: -0.82,
+        startY: 0.56,
+        reach: 0.88 * grow,
+        rise: 0.10,
+        twist: -0.24,
+        fruits: makeFruits(pad, 'biology', [
+          ['cells', 0.70, -0.28, 0.11],
+          ['genetics', 0.94, 0.25, 0.11],
+        ]),
       },
       {
         id: 'robotics',
-        regionPath: 'M 906 388 C 916 358 982 350 1054 364 C 1084 374 1084 404 1054 416 C 996 424 916 414 906 388 Z',
-        sapPath: 'M 878 440 Q 944 404 1018 388',
-        buds: [
-          { x: 976, y: 388, glyph: 'robotArm', url: `sims/class-${cls}/kinematics.html` },
-          { x: 1036, y: 388, glyph: 'rover', url: `sims/class-${cls}/rover.html` },
-        ],
+        azimuth: -0.12,
+        startY: 0.38,
+        reach: 1.06 * grow,
+        rise: 0.06,
+        twist: 0.28,
+        fruits: makeFruits(pad, 'robotics', [
+          ['kinematics', 0.74, -0.24, 0.12],
+          ['rover', 0.95, 0.22, 0.11],
+          ...extraRobo,
+        ]),
       },
     ];
   };
 
-  const matureBranches = (cls, num) => {
+  const matureBranches = (pad, num) => {
     const t = Math.max(0, Math.min(1, (num - 7) / 5));
-    const lerp = (a, b) => Math.round(a + (b - a) * t);
+    const reachScale = 1.0 + t * 0.24;
 
-    const mx1 = lerp(575, 515), mx2 = lerp(775, 795);
-    const rx1 = lerp(1095, 1235), rx2 = lerp(1025, 1145);
+    const mechFruits = [
+      ['pendulum', 0.55, -0.26, 0.13],
+      ['waves', 0.76, 0.28, 0.12],
+      ['gears', 0.96, -0.16, 0.12],
+    ];
+    const mathFruits = [
+      ['geometry', 0.64, -0.28, 0.12],
+      ['functions', 0.94, 0.24, 0.12],
+    ];
+    if (num >= 10) mathFruits.push(['calculus', 0.78, 0.42, 0.12]);
 
+    const matterFruits = [
+      ['atomic', 0.64, -0.26, 0.12],
+      ['molecular', 0.93, 0.24, 0.12],
+    ];
+    if (num >= 8) matterFruits.push(['optics', 0.78, -0.44, 0.12]);
+
+    const aiFruits = [
+      ['neural', 0.58, -0.32, 0.11],
+      ['gradient', 0.78, 0.06, 0.12],
+      ['vision', 0.96, 0.34, 0.11],
+    ];
+
+    const bioFruits = [
+      ['cells', 0.64, -0.26, 0.12],
+      ['genetics', 0.94, 0.26, 0.12],
+    ];
+
+    const elecFruits = [
+      ['circuits', 0.64, -0.28, 0.12],
+      ['sensors', 0.95, 0.24, 0.12],
+    ];
+
+    const roboFruits = [
+      ['kinematics', 0.52, -0.24, 0.13],
+      ['rover', 0.76, 0.26, 0.12],
+      ['actuators', 0.96, -0.14, 0.12],
+    ];
+    if (num >= 11) roboFruits.push(['control', 0.64, 0.42, 0.13]);
+
+    // 7 distinct primary limbs distributed across all 360° (front, sides, rear)
+    // Fruit totals: C7=17, C8=18, C9=18, C10=19, C11=20, C12=20 (never exceeding 20)
     return [
       {
         id: 'mechanics',
-        regionPath: `M ${mx1} 364 C ${mx1 + 10} 312 ${mx1 + 78} 296 680 304 C 756 310 ${mx2} 336 ${mx2 - 4} 372 C ${mx2 - 22} 398 696 404 612 398 C ${mx1 + 36} 394 ${mx1 - 8} 382 ${mx1} 364 Z`,
-        sapPath: `M 840 468 Q 748 390 ${lerp(626, 586)} 354`,
-        buds: [
-          { x: lerp(622, 578), y: 356, glyph: 'pendulum', url: `sims/class-${cls}/pendulum.html` },
-          { x: lerp(684, 658), y: 344, glyph: 'wave', url: `sims/class-${cls}/waves.html` },
-          { x: lerp(738, 734), y: 354, glyph: 'gears', url: `sims/class-${cls}/gears.html` },
-        ],
+        azimuth: 3.05,
+        startY: 0.42,
+        reach: 1.48 * reachScale,
+        rise: 0.04,
+        twist: -0.30,
+        fruits: makeFruits(pad, 'mechanics', mechFruits),
       },
       {
         id: 'math',
-        regionPath: `M ${lerp(644, 594)} 254 C ${lerp(654, 608)} 208 710 196 768 206 C 814 214 824 252 802 276 C 768 292 694 290 652 274 C ${lerp(638, 592)} 268 ${lerp(640, 590)} 260 ${lerp(644, 594)} 254 Z`,
-        sapPath: `M 848 386 Q 796 286 ${lerp(674, 646)} 246`,
-        buds: [
-          { x: lerp(672, 648), y: 244, glyph: 'geometry', url: `sims/class-${cls}/geometry.html` },
-          { x: lerp(740, 734), y: 244, glyph: 'parabola', url: `sims/class-${cls}/functions.html` },
-        ],
+        azimuth: 2.18,
+        startY: 0.58,
+        reach: 1.18 * reachScale,
+        rise: 0.10,
+        twist: 0.24,
+        fruits: makeFruits(pad, 'math', mathFruits),
       },
       {
         id: 'matter',
-        regionPath: `M ${lerp(718, 678)} 178 C ${lerp(728, 692)} 140 778 130 824 138 C 856 146 862 182 838 202 C 804 214 744 212 718 196 C ${lerp(710, 674)} 190 ${lerp(714, 674)} 184 ${lerp(718, 678)} 178 Z`,
-        sapPath: `M 852 304 Q 828 214 ${lerp(748, 728)} 170`,
-        buds: [
-          { x: lerp(748, 728), y: 170, glyph: 'atom', url: `sims/class-${cls}/atomic.html` },
-          { x: lerp(798, 792), y: 168, glyph: 'helix', url: `sims/class-${cls}/molecular.html` },
-        ],
+        azimuth: -2.28,
+        startY: 0.70,
+        reach: 1.02 * reachScale,
+        rise: 0.14,
+        twist: -0.20,
+        fruits: makeFruits(pad, 'matter', matterFruits),
       },
       {
         id: 'ai',
-        regionPath: `M ${lerp(782, 738)} ${lerp(116, 104)} C ${lerp(796, 762)} ${lerp(68, 52)} 854 ${lerp(58, 44)} 912 ${lerp(68, 54)} C ${lerp(952, 958)} ${lerp(78, 64)} ${lerp(970, 982)} ${lerp(114, 106)} ${lerp(956, 966)} ${lerp(144, 138)} C 930 ${lerp(160, 158)} 854 ${lerp(162, 160)} 798 ${lerp(148, 144)} C ${lerp(778, 742)} ${lerp(140, 136)} ${lerp(776, 734)} ${lerp(128, 118)} ${lerp(782, 738)} ${lerp(116, 104)} Z`,
-        sapPath: `M 856 238 Q 862 156 864 ${lerp(110, 98)}`,
-        buds: [
-          { x: lerp(826, 804), y: lerp(114, 104), glyph: 'neural', url: `sims/class-${cls}/neural-net.html` },
-          { x: 866, y: lerp(98, 88), glyph: 'parabola', url: `sims/class-${cls}/gradient.html` },
-          { x: lerp(906, 922), y: lerp(116, 108), glyph: 'optics', url: `sims/class-${cls}/vision.html` },
-        ],
+        azimuth: 1.15,
+        startY: 0.85,
+        reach: 0.72 * reachScale,
+        rise: 0.26,
+        twist: 0.16,
+        fruits: makeFruits(pad, 'ai', aiFruits),
       },
       {
         id: 'biology',
-        regionPath: `M 858 206 C 866 170 920 156 988 166 C 1034 176 1052 214 1032 238 C 996 254 918 252 874 236 C 856 228 854 216 858 206 Z`,
-        sapPath: `M 862 280 Q 912 232 ${lerp(972, 994)} 202`,
-        buds: [
-          { x: 924, y: 204, glyph: 'cell', url: `sims/class-${cls}/cells.html` },
-          { x: lerp(972, 992), y: 202, glyph: 'helix', url: `sims/class-${cls}/genetics.html` },
-        ],
+        azimuth: -1.18,
+        startY: 0.66,
+        reach: 1.12 * reachScale,
+        rise: 0.12,
+        twist: 0.26,
+        fruits: makeFruits(pad, 'biology', bioFruits),
       },
       {
         id: 'electronics',
-        regionPath: `M 886 280 C 896 244 964 234 ${lerp(996, 1068)} 242 C ${rx2 - 10} 248 ${rx2 + 8} 288 ${rx2 - 8} 312 C ${rx2 - 38} 326 958 326 904 310 C 884 302 880 290 886 280 Z`,
-        sapPath: `M 874 338 Q 950 292 ${lerp(996, 1086)} 278`,
-        buds: [
-          { x: lerp(950, 994), y: 280, glyph: 'wave', url: `sims/class-${cls}/circuits.html` },
-          { x: lerp(998, 1084), y: 276, glyph: 'neural', url: `sims/class-${cls}/sensors.html` },
-        ],
+        azimuth: 0.46,
+        startY: 0.54,
+        reach: 1.24 * reachScale,
+        rise: 0.08,
+        twist: -0.24,
+        fruits: makeFruits(pad, 'electronics', elecFruits),
       },
       {
         id: 'robotics',
-        regionPath: `M 914 388 C 926 350 1004 342 ${lerp(1062, 1140)} 354 C ${rx1 - 12} 366 ${rx1 + 6} 414 ${rx1 - 14} 442 C ${rx1 - 48} 458 1020 452 948 430 C 916 420 908 404 914 388 Z`,
-        sapPath: `M 884 398 Q 974 410 ${lerp(1064, 1188)} ${lerp(398, 418)}`,
-        buds: [
-          { x: lerp(986, 1066), y: lerp(388, 380), glyph: 'robotArm', url: `sims/class-${cls}/kinematics.html` },
-          { x: lerp(1032, 1138), y: lerp(398, 404), glyph: 'rover', url: `sims/class-${cls}/rover.html` },
-          { x: lerp(1070, 1192), y: lerp(402, 420), glyph: 'gears', url: `sims/class-${cls}/actuators.html` },
-        ],
+        azimuth: -0.18,
+        startY: 0.39,
+        reach: 1.54 * reachScale,
+        rise: -0.02,
+        twist: 0.32,
+        fruits: makeFruits(pad, 'robotics', roboFruits),
       },
     ];
   };
-
-  const STUDENT_PAIR_ORDER = [1, 7, 2, 8, 3, 9, 4, 10, 5, 11, 12, 6];
 
   (global.Spark = global.Spark || {}).CURRICULUM_CLASSES = Array.from({ length: 12 }, (_, idx) => {
     const num = idx + 1;
     const pad = String(num).padStart(2, '0');
     const pairPad = String(STUDENT_PAIR_ORDER[idx]).padStart(2, '0');
     return {
-      bonsaiSrc: `assets/bonsai/class-${pad}.webp`,
+      grade: num,
       studentsSrc: `assets/students/pair-${pairPad}.webp`,
       branches:
         num <= 2
-          ? saplingBranches(pad, num === 2)
+          ? saplingBranches(pad, num)
           : num <= 4
-            ? youngBranches(pad, num === 4)
+            ? youngBranches(pad, num)
             : num <= 6
-              ? midBranches(pad, num === 6)
+              ? midBranches(pad, num)
               : matureBranches(pad, num),
     };
   });
