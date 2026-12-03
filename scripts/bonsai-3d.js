@@ -281,7 +281,7 @@
         const b = (i + 1) * (radialSegs + 1) + j;
         const c = (i + 1) * (radialSegs + 1) + (j + 1);
         const d = i * (radialSegs + 1) + (j + 1);
-        indices.push(a, b, d, b, c, d);
+        indices.push(a, d, b, b, d, c);
       }
     }
 
