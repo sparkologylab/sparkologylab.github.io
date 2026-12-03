@@ -21,36 +21,6 @@ html, body {
 }
 #stage.is-dragging { cursor: grabbing; }
 
-#stage #brand-logo {
-  position: fixed;
-  left: calc(50vw + 0.37605 * max(100vw, calc(100dvh * (1280 / 720))));
-  top: calc(50dvh + 0.2794 * max(100dvh, calc(100vw * (720 / 1280))));
-  right: auto;
-  bottom: auto;
-  width: calc(0.06875 * max(100vw, calc(100dvh * (1280 / 720))));
-  z-index: 90;
-  display: block;
-  cursor: pointer;
-  pointer-events: auto;
-  transform-origin: 49.6% 35.5%;
-  -webkit-user-drag: none;
-  user-select: none;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease;
-}
-#brand-logo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  -webkit-user-drag: none;
-}
-#brand-logo:hover,
-#brand-logo:focus-visible {
-  transform: scale(1.06);
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.38));
-  outline: none;
-}
-
 #scene-frame {
   position: relative;
   width: max(100vw, calc(100dvh * (1280 / 720)));
@@ -145,14 +115,6 @@ html, body {
 @keyframes portal-expand { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 0.45; transform: scale(6); } 100% { opacity: 1; transform: scale(165); } }
 
 @media (max-aspect-ratio: 105/100) {
-  #stage #brand-logo {
-    left: auto;
-    top: auto;
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
-    width: clamp(56px, 14vw, 84px);
-    transform-origin: center;
-  }
   #scene-frame {
     width: calc(100dvh * (1280 / 720));
     height: 100dvh;

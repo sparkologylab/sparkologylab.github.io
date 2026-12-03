@@ -68,7 +68,6 @@
 
     onDown(e) {
       if ((e.pointerType === 'mouse' && e.button !== 0) || this.pointerId !== null) return;
-      if (e.target.closest('#brand-logo')) return;
       this.pointerId = e.pointerId;
       this.startX = e.clientX;
       this.startY = e.clientY;

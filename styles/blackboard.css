@@ -267,11 +267,27 @@ body #brand-logo {
   transform: scale(1.1);
 }
 
+.size-row,
 .eraser-row {
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 200px;
+}
+.size-preview-wrap {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+#pen-preview {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--pen-color);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 #eraser-preview {
   width: 28px;
@@ -281,6 +297,7 @@ body #brand-logo {
   border: 1.5px solid #f8fafc;
   flex: none;
 }
+.size-range,
 #eraser-size {
   flex: 1;
   accent-color: var(--accent);

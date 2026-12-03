@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
   const MAX_UNDO = 10;
-  const PEN_WIDTH = 3.5;
 
   const stage = document.getElementById('bb-stage');
   const board = document.getElementById('board-canvas');
@@ -20,6 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const brightnessInput = document.getElementById('color-brightness');
   const chalkResetBtn = document.getElementById('color-chalk-btn');
 
+  const penBtn = document.getElementById('tool-pen');
+  const eraserBtn = document.getElementById('tool-eraser');
+  const penPopover = document.getElementById('pen-popover');
+  const penSizeInput = document.getElementById('pen-size');
+  const penPreview = document.getElementById('pen-preview');
+  const penSizeLabel = document.getElementById('pen-size-label');
+
   const eraserPopover = document.getElementById('eraser-popover');
   const eraserSizeInput = document.getElementById('eraser-size');
   const eraserPreview = document.getElementById('eraser-preview');
@@ -34,6 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let viewH = 0;
 
   let activeTool = 'pen';
+  let penSize = Number(penSizeInput.value) || 3.5;
   let eraserSize = Number(eraserSizeInput.value) || 28;
   let hue = 0;
   let sat = 0;
@@ -257,17 +264,32 @@ document.addEventListener('DOMContentLoaded', () => {
   const redo = () => applyHistoryStep(redoStack, undoStack);
 
   /* ---------- Tool state & popovers ---------- */
+  const toolPopovers = [
+    { tool: 'pen', btn: penBtn, popover: penPopover },
+    { tool: 'eraser', btn: eraserBtn, popover: eraserPopover },
+  ];
+
   function closePopovers() {
     colorPopover.hidden = true;
     colorBtn.setAttribute('aria-expanded', 'false');
-    eraserPopover.hidden = true;
+    toolPopovers.forEach(({ btn, popover }) => {
+      popover.hidden = true;
+      btn?.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function updateSizeUI(size, labelEl, previewEl, previewPx) {
+    labelEl.textContent = String(size);
+    previewEl.style.width = `${previewPx}px`;
+    previewEl.style.height = `${previewPx}px`;
+  }
+
+  function updatePenUI() {
+    updateSizeUI(penSize, penSizeLabel, penPreview, Math.max(2, Math.round(penSize)));
   }
 
   function updateEraserUI() {
-    eraserSizeLabel.textContent = String(eraserSize);
-    const previewSize = Math.max(8, Math.min(32, Math.round(eraserSize * 0.42)));
-    eraserPreview.style.width = `${previewSize}px`;
-    eraserPreview.style.height = `${previewSize}px`;
+    updateSizeUI(eraserSize, eraserSizeLabel, eraserPreview, Math.max(8, Math.min(32, Math.round(eraserSize * 0.42))));
     eraserCursor.style.width = `${eraserSize}px`;
     eraserCursor.style.height = `${eraserSize}px`;
   }
@@ -286,11 +308,13 @@ document.addEventListener('DOMContentLoaded', () => {
   toolButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const tool = btn.dataset.tool;
-      if (tool === 'eraser') {
-        const wasOpen = !eraserPopover.hidden;
+      const entry = toolPopovers.find((item) => item.tool === tool);
+      if (entry) {
+        const wasOpen = !entry.popover.hidden;
         closePopovers();
-        if (activeTool !== 'eraser' || !wasOpen) {
-          eraserPopover.hidden = false;
+        if (activeTool !== tool || !wasOpen) {
+          entry.popover.hidden = false;
+          entry.btn?.setAttribute('aria-expanded', 'true');
         }
       } else {
         closePopovers();
@@ -309,6 +333,11 @@ document.addEventListener('DOMContentLoaded', () => {
       colorBtn.setAttribute('aria-expanded', 'true');
       syncPenColor();
     }
+  });
+
+  penSizeInput.addEventListener('input', () => {
+    penSize = Number(penSizeInput.value);
+    updatePenUI();
   });
 
   eraserSizeInput.addEventListener('input', () => {
@@ -448,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
       preCtx.drawImage(board, 0, 0);
       preCtx.restore();
 
-      const width = activeTool === 'eraser' ? eraserSize : PEN_WIDTH;
+      const width = activeTool === 'eraser' ? eraserSize : penSize;
       ctx.save();
       ctx.globalCompositeOperation = activeTool === 'eraser' ? 'destination-out' : 'source-over';
       ctx.strokeStyle = penColor;
@@ -487,7 +516,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const { rect } = gesture;
     if (gesture.tool === 'pen' || gesture.tool === 'eraser') {
-      const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      const coalesced = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+      const events = coalesced && coalesced.length ? coalesced : [e];
       for (let i = 0; i < events.length; i++) {
         const pt = events[i];
         strokeFreehandStep(gesture, pt.clientX - rect.left, pt.clientY - rect.top);
@@ -593,5 +623,6 @@ document.addEventListener('DOMContentLoaded', () => {
   resizeCanvases();
   renderColorWheel();
   syncPenColor();
+  updatePenUI();
   updateEraserUI();
 });

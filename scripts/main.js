@@ -31,6 +31,9 @@
       onTabletClick: (pos) => {
         highlighter.launchPortalAt(pos.x, pos.y, 'workshop.html');
       },
+      onInkwellClick: (pos) => {
+        highlighter.launchPortalAt(pos.x, pos.y, 'blackboard.html');
+      },
       onRotateStart: () => {
         highlighter.cancelLaunch();
         highlighter.blurFruit();

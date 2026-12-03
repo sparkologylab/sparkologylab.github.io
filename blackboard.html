@@ -30,16 +30,24 @@
       </div>
     </div>
 
+    <div id="pen-popover" class="bb-popover" role="dialog" aria-label="Pen Thickness" hidden>
+      <div class="size-row">
+        <span class="size-preview-wrap" aria-hidden="true"><span id="pen-preview"></span></span>
+        <input id="pen-size" class="size-range" type="range" min="1" max="24" step="0.5" value="3.5" aria-label="Pen thickness">
+        <span id="pen-size-label" class="size-num">3.5</span>
+      </div>
+    </div>
+
     <div id="eraser-popover" class="bb-popover" role="dialog" aria-label="Eraser Size" hidden>
-      <div class="eraser-row">
+      <div class="size-row eraser-row">
         <span id="eraser-preview" aria-hidden="true"></span>
-        <input id="eraser-size" type="range" min="8" max="96" value="28" aria-label="Eraser size">
+        <input id="eraser-size" class="size-range" type="range" min="8" max="96" value="28" aria-label="Eraser size">
         <span id="eraser-size-label" class="size-num">28</span>
       </div>
     </div>
 
     <nav class="bb-dock" aria-label="Blackboard tools">
-      <button id="tool-pen" type="button" class="bb-btn is-active" data-tool="pen" title="Pen" aria-label="Pen" aria-pressed="true">
+      <button id="tool-pen" type="button" class="bb-btn is-active" data-tool="pen" title="Pen" aria-label="Pen" aria-pressed="true" aria-expanded="false" aria-controls="pen-popover">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 19l7-7 3 3-7 7-3-3z"/>
           <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
@@ -51,7 +59,7 @@
         <span id="color-swatch" class="color-swatch"></span>
       </button>
 
-      <button id="tool-eraser" type="button" class="bb-btn" data-tool="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false">
+      <button id="tool-eraser" type="button" class="bb-btn" data-tool="eraser" title="Eraser" aria-label="Eraser" aria-pressed="false" aria-expanded="false" aria-controls="eraser-popover">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 20H7L3 16a2 2 0 0 1 0-2.83l9.9-9.9a2 2 0 0 1 2.83 0l5.44 5.44a2 2 0 0 1 0 2.83L13 20"/>
           <path d="M8.5 10.5l5 5"/>

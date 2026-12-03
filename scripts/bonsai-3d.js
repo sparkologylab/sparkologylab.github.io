@@ -175,7 +175,87 @@
       ctx.fill();
     }, 1, 1, true);
 
-    return { barkMap, barkBump, woodMap, slateMap, mossMap, glowSpriteMap, floorShadowMap, tabletScreenMap };
+    const inkLabelMap = makeCanvasTexture(128, 96, (ctx, w, h) => {
+      ctx.fillStyle = '#efe2c8';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#382a1a';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(8, 8, w - 16, h - 16);
+      ctx.fillStyle = '#142230';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, 22);
+      ctx.quadraticCurveTo(w * 0.68, 44, w * 0.60, 62);
+      ctx.lineTo(w * 0.5, 74);
+      ctx.lineTo(w * 0.40, 62);
+      ctx.quadraticCurveTo(w * 0.32, 44, w * 0.5, 22);
+      ctx.fill();
+      ctx.strokeStyle = '#efe2c8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, 44);
+      ctx.lineTo(w * 0.5, 72);
+      ctx.stroke();
+    }, 1, 1, true);
+
+    const featherMap = makeCanvasTexture(256, 512, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      const rand = mulberry32(421);
+      const steps = 110;
+      for (let i = 0; i < steps; i++) {
+        const s = i / (steps - 1);
+        const y = h * (0.94 - s * 0.89);
+        const cx = w * 0.46 + Math.sin(s * Math.PI) * 6;
+        const env = Math.sin(Math.pow(s, 0.72) * Math.PI);
+        const notchA = Math.exp(-Math.pow((s - 0.68) / 0.035, 2)) * 0.34;
+        const notchB = Math.exp(-Math.pow((s - 0.36) / 0.03, 2)) * 0.24;
+        const leftLen = (24 + env * 74) * (1 - notchA);
+        const rightLen = (26 + env * 86) * (1 - notchB);
+        const inkBlend = Math.max(0, 1 - s / 0.16);
+
+        const rBase = Math.round(lerp(248, 22, inkBlend));
+        const gBase = Math.round(lerp(240, 32, inkBlend));
+        const bBase = Math.round(lerp(222, 48, inkBlend));
+        const rTip = Math.round(lerp(98, 18, inkBlend));
+        const gTip = Math.round(lerp(82, 24, inkBlend));
+        const bTip = Math.round(lerp(64, 38, inkBlend));
+
+        [-1, 1].forEach((side) => {
+          const span = side < 0 ? leftLen : rightLen;
+          const jitter = (rand() - 0.5) * 8;
+          const endX = cx + side * Math.max(8, span + jitter);
+          const endY = y - (16 + span * 0.34);
+          const g = ctx.createLinearGradient(cx, y, endX, endY);
+          g.addColorStop(0, `rgb(${rBase},${gBase},${bBase})`);
+          g.addColorStop(0.76, `rgb(${Math.round(lerp(rBase, 214, 0.4))},${Math.round(lerp(gBase, 198, 0.4))},${Math.round(lerp(bBase, 168, 0.4))})`);
+          g.addColorStop(1, `rgb(${rTip},${gTip},${bTip})`);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 3.6 + env * 1.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, y);
+          ctx.quadraticCurveTo(cx + side * span * 0.55, y - 4, endX, endY);
+          ctx.stroke();
+        });
+      }
+      // Central quill rachis highlight
+      const sg = ctx.createLinearGradient(0, h * 0.94, 0, h * 0.05);
+      sg.addColorStop(0, '#141e2c');
+      sg.addColorStop(0.18, '#e6d3b2');
+      sg.addColorStop(1, '#fff9ec');
+      ctx.strokeStyle = sg;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      for (let i = 0; i <= 24; i++) {
+        const s = i / 24;
+        const x = w * 0.46 + Math.sin(s * Math.PI) * 6;
+        const y = h * (0.94 - s * 0.89);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }, 1, 1, true);
+
+    return { barkMap, barkBump, woodMap, slateMap, mossMap, glowSpriteMap, floorShadowMap, tabletScreenMap, inkLabelMap, featherMap };
   }
 
   // Reusable tapered tube geometry whose buffers can be updated in-place on growth
@@ -323,14 +403,60 @@
     return geo;
   }
 
+  // 3D V-cambered feather plume contoured along the curved quill shaft
+  function createFeatherPlumeGeometry(rachisCurve) {
+    const segY = 26;
+    const segU = 8;
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+
+    for (let iy = 0; iy <= segY; iy++) {
+      const s = iy / segY;
+      const spinePt = rachisCurve.getPoint(0.24 + s * 0.76);
+      const envelope = Math.sin(Math.pow(s, 0.74) * Math.PI);
+      const halfW = (0.012 + 0.096 * envelope) * smoothstep(0.0, 0.10, s);
+
+      for (let iu = 0; iu <= segU; iu++) {
+        const u = (iu / segU) * 2 - 1;
+        const sideScale = u > 0 ? 1.08 : 0.92;
+        const x = spinePt.x + u * halfW * sideScale;
+        const y = spinePt.y + Math.abs(u) * halfW * 0.14;
+        const camberZ = -Math.abs(u) * 0.020 * (0.4 + 0.6 * envelope) - (u * u) * 0.010;
+        const z = spinePt.z + camberZ;
+        positions.push(x, y, z);
+        uvs.push(u * 0.5 + 0.5, s);
+      }
+    }
+
+    const row = segU + 1;
+    for (let iy = 0; iy < segY; iy++) {
+      for (let iu = 0; iu < segU; iu++) {
+        const a = iy * row + iu;
+        const b = a + row;
+        indices.push(a, a + 1, b, a + 1, b + 1, b);
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
   class Bonsai3D {
-    constructor({ canvas, stage, onFruitHover, onFruitClick, onTabletClick, onRotateStart }) {
+    constructor({ canvas, stage, onFruitHover, onFruitClick, onTabletClick, onInkwellClick, onRotateStart }) {
       this.canvas = canvas;
       this.stage = stage;
       this.onFruitHover = onFruitHover;
       this.onFruitClick = onFruitClick;
       this.onTabletClick = onTabletClick;
+      this.onInkwellClick = onInkwellClick;
       this.onRotateStart = onRotateStart;
+      this.inkwellHovered = false;
+      this.tabletHovered = false;
 
       this.progress = 0;
       this.classData = null;
@@ -537,6 +663,128 @@
       this.tabletHitMesh = tabletHit;
 
       this.turntableGroup.add(this.tabletGroup);
+      this.buildInkwellAndFeather(tex);
+    }
+
+    // 3D octagonal glass ink bottle + ivory calligraphy feather quill -> opens blackboard.html
+    buildInkwellAndFeather(tex) {
+      this.inkwellGroup = new THREE.Group();
+      this.inkwellGroup.position.set(-0.46, 0.785, 0.44);
+      this.inkwellGroup.rotation.y = 0.24;
+
+      const coasterMat = new THREE.MeshStandardMaterial({ color: 0x3b2f24, roughness: 0.58, metalness: 0.38 });
+      const coaster = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.132, 0.020, 24), coasterMat);
+      coaster.position.y = 0.010;
+      this.inkwellGroup.add(coaster);
+
+      this.inkPoolMat = new THREE.MeshStandardMaterial({
+        color: 0x0b1524,
+        emissive: new THREE.Color(0x164030),
+        emissiveIntensity: 0.25,
+        roughness: 0.18,
+        metalness: 0.10,
+      });
+      const inkPool = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.090, 0.106, 8), this.inkPoolMat);
+      inkPool.position.y = 0.072;
+      inkPool.renderOrder = 1;
+      this.inkwellGroup.add(inkPool);
+
+      this.inkGlassMat = new THREE.MeshStandardMaterial({
+        color: 0xd0efe6,
+        emissive: new THREE.Color(0x22cc66),
+        emissiveIntensity: 0.08,
+        roughness: 0.14,
+        metalness: 0.16,
+        transparent: true,
+        opacity: 0.54,
+        depthWrite: false,
+      });
+      const bottleBody = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.108, 0.136, 8), this.inkGlassMat);
+      bottleBody.position.y = 0.086;
+      bottleBody.renderOrder = 4;
+      this.inkwellGroup.add(bottleBody);
+
+      const bottleShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.084, 0.036, 8), this.inkGlassMat);
+      bottleShoulder.position.y = 0.172;
+      bottleShoulder.renderOrder = 4;
+      this.inkwellGroup.add(bottleShoulder);
+
+      const bottleLabel = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.076, 0.052),
+        new THREE.MeshStandardMaterial({ map: tex.inkLabelMap, roughness: 0.72 })
+      );
+      bottleLabel.position.set(0, 0.086, 0.092);
+      bottleLabel.rotation.x = -0.17;
+      bottleLabel.renderOrder = 5;
+      this.inkwellGroup.add(bottleLabel);
+
+      this.inkBrassMat = new THREE.MeshStandardMaterial({
+        color: 0xd6a64e,
+        emissive: new THREE.Color(0x39ff7a),
+        emissiveIntensity: 0.05,
+        roughness: 0.30,
+        metalness: 0.72,
+      });
+      const brassCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.036, 18), this.inkBrassMat);
+      brassCollar.position.y = 0.202;
+      this.inkwellGroup.add(brassCollar);
+
+      const brassLip = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.011, 10, 24), this.inkBrassMat);
+      brassLip.rotation.x = Math.PI / 2;
+      brassLip.position.y = 0.220;
+      this.inkwellGroup.add(brassLip);
+
+      // Slanted curved feather quill dipping through the brass collar into the dark inkwell
+      this.featherGroup = new THREE.Group();
+      this.featherGroup.position.set(0, 0.20, 0);
+      this.featherGroup.rotation.set(-0.08, 0.18, 0.42);
+      this.inkwellGroup.add(this.featherGroup);
+
+      const quillCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -0.11, 0),
+        new THREE.Vector3(-0.008, 0.08, 0.012),
+        new THREE.Vector3(0.006, 0.28, -0.006),
+        new THREE.Vector3(0.036, 0.49, -0.028),
+      ]);
+      const rachisGeo = createTaperedTubeBuffer(20, 6);
+      updateTaperedTube(rachisGeo, quillCurve, 20, 6, (t) => lerp(0.0085, 0.0022, t));
+      const rachisMesh = new THREE.Mesh(
+        rachisGeo,
+        new THREE.MeshStandardMaterial({ color: 0xf4ead4, roughness: 0.55 })
+      );
+      this.featherGroup.add(rachisMesh);
+
+      const inkedNib = new THREE.Mesh(
+        new THREE.ConeGeometry(0.009, 0.06, 8),
+        new THREE.MeshStandardMaterial({ color: 0x101c2c, roughness: 0.3 })
+      );
+      inkedNib.position.set(0, -0.095, 0);
+      inkedNib.rotation.x = Math.PI;
+      this.featherGroup.add(inkedNib);
+
+      this.featherMat = new THREE.MeshStandardMaterial({
+        map: tex.featherMap,
+        emissive: new THREE.Color(0x8ff5b0),
+        emissiveIntensity: 0.04,
+        alphaTest: 0.34,
+        roughness: 0.64,
+        metalness: 0.04,
+        side: THREE.DoubleSide,
+      });
+      const featherPlume = new THREE.Mesh(createFeatherPlumeGeometry(quillCurve), this.featherMat);
+      featherPlume.renderOrder = 3;
+      this.featherGroup.add(featherPlume);
+
+      const inkwellHit = new THREE.Mesh(
+        new THREE.BoxGeometry(0.42, 0.64, 0.36),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      inkwellHit.position.set(-0.08, 0.30, 0);
+      inkwellHit.userData = { kind: 'inkwell' };
+      this.inkwellGroup.add(inkwellHit);
+      this.inkwellHitMesh = inkwellHit;
+
+      this.turntableGroup.add(this.inkwellGroup);
     }
 
     buildTreePools() {
@@ -956,6 +1204,8 @@
     startRotate() {
       this.isRotating = true;
       this.rotVelocity = 0;
+      this.inkwellHovered = false;
+      this.tabletHovered = false;
       this.clearFruitFocus();
       this.onRotateStart?.();
     }
@@ -974,7 +1224,7 @@
       this.isRotating = false;
     }
 
-    // Raycast against interactive 3D fruits & 3D tablet
+    // Raycast against interactive 3D fruits, STEM tablet, & inkwell quill
     updatePointerNDC(clientX, clientY) {
       const rect = this.canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return false;
@@ -986,12 +1236,13 @@
     pickAt(clientX, clientY) {
       if (!this.updatePointerNDC(clientX, clientY)) return null;
       this.raycaster.setFromCamera(this.pointerNdc, this.camera);
-      const targets = [this.tabletHitMesh];
+      const targets = [this.tabletHitMesh, this.inkwellHitMesh];
       for (const f of this.fruitEntries) targets.push(f.hit);
       const hits = this.raycaster.intersectObjects(targets, false);
       if (!hits.length) return null;
       const hitObj = hits[0].object;
       if (hitObj.userData.kind === 'tablet') return { kind: 'tablet' };
+      if (hitObj.userData.kind === 'inkwell') return { kind: 'inkwell' };
       if (hitObj.userData.kind === 'fruit') {
         const entry = this.fruitPool[hitObj.userData.fruitIndex];
         return entry?.data ? { kind: 'fruit', entry, index: hitObj.userData.fruitIndex } : null;
@@ -999,8 +1250,8 @@
       return null;
     }
 
-    getFruitViewportPos(entry) {
-      entry.hit.getWorldPosition(_tmpWorld);
+    getViewportPosOf(object3d) {
+      object3d.getWorldPosition(_tmpWorld);
       const ndc = _tmpWorld.project(this.camera);
       const rect = this.canvas.getBoundingClientRect();
       return {
@@ -1009,19 +1260,24 @@
       };
     }
 
+    getFruitViewportPos(entry) {
+      return this.getViewportPosOf(entry.hit);
+    }
+
     getTabletViewportPos() {
-      this.tabletHitMesh.getWorldPosition(_tmpWorld);
-      const ndc = _tmpWorld.project(this.camera);
-      const rect = this.canvas.getBoundingClientRect();
-      return {
-        x: rect.left + (ndc.x * 0.5 + 0.5) * rect.width,
-        y: rect.top + (-ndc.y * 0.5 + 0.5) * rect.height,
-      };
+      return this.getViewportPosOf(this.tabletHitMesh);
+    }
+
+    getInkwellViewportPos() {
+      return this.getViewportPosOf(this.inkwellHitMesh);
     }
 
     handlePointerMove(clientX, clientY) {
       if (this.isRotating) return;
       const picked = this.pickAt(clientX, clientY);
+      this.tabletHovered = picked?.kind === 'tablet';
+      this.inkwellHovered = picked?.kind === 'inkwell';
+
       if (picked?.kind === 'fruit') {
         this.stage.style.cursor = 'pointer';
         if (this.activeFruitIndex !== picked.index) {
@@ -1031,21 +1287,24 @@
         }
         const pos = this.getFruitViewportPos(picked.entry);
         this.onFruitHover?.(picked.entry.data, pos);
-      } else if (picked?.kind === 'tablet') {
+      } else if (picked?.kind === 'tablet' || picked?.kind === 'inkwell') {
         this.stage.style.cursor = 'pointer';
         this.clearFruitFocus();
-        this.tabletScreenMat.emissiveIntensity = 1.1;
       } else {
         this.stage.style.cursor = '';
-        this.tabletScreenMat.emissiveIntensity = 0.62;
         this.clearFruitFocus();
       }
+      this.tabletScreenMat.emissiveIntensity = this.tabletHovered ? 1.1 : 0.62;
     }
 
     handleTap(clientX, clientY) {
       const picked = this.pickAt(clientX, clientY);
       if (picked?.kind === 'tablet') {
         this.onTabletClick?.(this.getTabletViewportPos());
+        return true;
+      }
+      if (picked?.kind === 'inkwell') {
+        this.onInkwellClick?.(this.getInkwellViewportPos());
         return true;
       }
       if (picked?.kind === 'fruit') {
@@ -1082,6 +1341,16 @@
           this.rotVelocity *= decay;
           if (Math.abs(this.rotVelocity) < 0.004) this.rotVelocity = 0;
           this.turntableGroup.rotation.y = this.rotationY;
+        }
+
+        // Gentle feather quill breeze & inkwell hover feedback
+        if (this.inkwellGroup && this.featherGroup) {
+          const inkTargetScale = this.inkwellHovered ? 1.12 : 1.0;
+          this.inkwellGroup.scale.setScalar(lerp(this.inkwellGroup.scale.x, inkTargetScale, 0.18));
+          this.featherGroup.rotation.z = 0.42 + Math.sin(tSec * 1.9) * (this.inkwellHovered ? 0.05 : 0.018);
+          this.featherMat.emissiveIntensity = lerp(this.featherMat.emissiveIntensity, this.inkwellHovered ? 0.36 : 0.04, 0.2);
+          this.inkBrassMat.emissiveIntensity = lerp(this.inkBrassMat.emissiveIntensity, this.inkwellHovered ? 0.48 : 0.05, 0.2);
+          this.inkGlassMat.emissiveIntensity = lerp(this.inkGlassMat.emissiveIntensity, this.inkwellHovered ? 0.38 : 0.08, 0.2);
         }
 
         // Gentle breeze on needle clusters and breathing bioluminescence on fruits
